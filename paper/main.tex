@@ -1,0 +1,258 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../result/}{result/}}
+
+\title{Routing Language Model Requests Between Edge and Cloud}
+% List the author names and corresponding emails in the same order.
+\author{\IEEEauthorblockN{Leo Nguyen, Shuyuan Yang, Faishal Zharfan}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}}
+\textit{University of Minnesota}\\
+Minneapolis, USA \\
+{\{nguy5272, yang9944, zharf001\}@umn.edu}
+}
+
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Running a small language model on a local device can reduce the need for
+cloud inference, but the trade-off depends on the task and hardware.
+We compare four local models with a hosted model on 400 questions covering
+yes/no answering, classification, extraction, and math. We measure latency
+and above-idle device energy across GPU, CPU, and Docker configurations,
+and use these measurements to evaluate routing policies in offline replay
+and selected live gateway runs. In a Llama 3.2 GPU replay, a fixed task
+rule yielded a mean task score of 0.858 and estimated emissions of
+0.047~g CO\textsubscript{2}e per request. A task rule with confidence-based
+escalation yielded 0.895 and 0.068~g, compared with 0.915 and 0.092~g for
+always-cloud. These emissions estimates use a scenario of 0.24~Wh per
+cloud call. The results illustrate how selective cloud use can retain much
+of the cloud model's answer quality while reducing estimated emissions.
+\end{abstract}
+
+\begin{IEEEkeywords}
+edge inference, language models, request routing, energy measurement,
+carbon-aware computing
+\end{IEEEkeywords}
+
+\section{Introduction}
+A language model request can be served by a small model on the user's
+device or by a larger model in the cloud. A local accelerator can answer
+short questions quickly, while computation-heavy tasks can be slower on
+the same device and may benefit from a stronger model. A routing policy
+therefore needs to account for both the quality of the answer and the
+cost of producing it.
+
+We study these trade-offs using a shared benchmark, measurements from a
+Windows laptop with an RTX 4060 Laptop GPU, and a Go gateway that routes
+requests between Ollama and a hosted GPT-OSS-120B model. We ask three
+research questions.
+
+\begin{description}
+  \item[RQ1] How does answer quality vary by task across local and cloud models?
+  \item[RQ2] How do device configuration and network conditions affect
+    latency, device energy, and estimated operational emissions?
+  \item[RQ3] How do task rules, confidence-based escalation, and carbon-aware
+    routing trade off answer quality, latency, and estimated emissions?
+\end{description}
+
+\section{Related Work}
+Mobile computation offloading predates language-model serving.
+MAUI~\cite{cuervo2010maui} moves selected application methods to a server
+to save device energy. With model routing, the local and remote
+executions can also differ in answer quality. FrugalGPT~\cite{chen2023frugalgpt}
+uses a cascade of model APIs to reduce cost. Hybrid LLM~\cite{ding2024hybrid}
+learns when to use a stronger model, and RouteLLM~\cite{ong2024routellm}
+learns routing from preference data.
+
+Edge--cloud collaboration has been surveyed by Li et al.~\cite{li2025survey}.
+HybridFlow~\cite{dong2026hybridflow} distributes subtasks across edge
+and cloud models, while SWARM-LLM~\cite{dahshan2026swarm} uses agreement
+and uncertainty among edge models to decide when to escalate.
+GAR~\cite{dasgupta2026gar} studies inference routing under carbon and
+accuracy constraints. Panteleaki et al.~\cite{panteleaki2026carbon} study
+grid-aware routing for function-calling workloads.
+
+MELTing Point~\cite{laskaridis2024melting} characterizes mobile language
+model inference, including its memory and power demands. Islam
+et al.~\cite{islam2025energy} study energy efficiency on edge hardware,
+and Jang and Morabito~\cite{jang2025edgefirst} examine edge-first inference
+trade-offs. Published measurements and estimates of cloud inference
+energy vary with the model, prompt, and serving setup
+\cite{elsworth2025google,jegham2025hungry}. We use measurements from
+one client device and vary the assumptions for remote inference to
+test how both affect request-level routing.
+
+\section{System Design}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{02_system_flow.png}
+  \caption{Request flow through the gateway. Solid arrows from the
+  gateway show the default task rule with both tiers available. The
+  dashed arrow shows escalation after an initial local answer.}
+  \label{fig:system-flow}
+\end{figure*}
+
+\subsection{Request Path and Backend Selection}
+Figure~\ref{fig:system-flow} shows the request path. The benchmark
+client sends the prompt and supplies the task label in the
+\texttt{X-Task-Type} header. The Go gateway forwards the request to a
+quantized local model in Ollama or GPT-OSS-120B served by Groq. An
+explicit tier override supports controlled local and cloud runs.
+The response includes the selected tier and the reason for the decision.
+
+Under the default task rule, yes/no and extraction requests can use
+either tier. Classification, math, and requests with an unrecognized
+task label go to the cloud. The gateway periodically checks whether
+Ollama is responding. From the tiers admitted by the task rule and
+readiness checks, it selects the one with the lowest estimated emissions
+according to fixed backend profiles. Under these profiles, local
+inference is preferred for eligible tasks when Ollama is available.
+
+\subsection{Confidence-Based Escalation}
+With the combined task rule and cascade, the gateway first obtains an
+answer locally for eligible requests with a calibrated threshold. It
+averages the output-token log probabilities and returns the local
+answer if that mean reaches the task-specific threshold. Low confidence,
+missing log probabilities, or a failed local call trigger a cloud call.
+The standalone cascade can try additional task types locally when a
+threshold is available. Escalation is evaluated on non-streaming
+requests because the gateway needs the completed local response to
+score confidence. An escalated request incurs the latency and energy
+costs of both calls.
+
+\subsection{Measurement and Offline Replay}
+The gateway logs the final answering tier, every tier called, the
+routing reason, the HTTP status, and end-to-end latency. It sums the
+profile-based energy and emissions estimates over the invoked tiers.
+With power sampling enabled, it also logs above-idle client energy and
+uses that reading with the cloud estimate to calculate operational
+emissions. A configurable delay in the cloud transport supports
+controlled latency experiments.
+
+The offline replay substitutes task-level inference costs and saved
+benchmark answers for live calls. This lets us evaluate routing across
+device and network profiles and vary the edge carbon intensity hour
+by hour. The deployed gateway uses fixed profiles, while the replay
+isolates the effect of changing grid intensity on routing decisions.
+
+\section{Experimental Method}
+\paragraph{Answer quality.}
+We use 100 examples each from BoolQ~\cite{clark2019boolq},
+AG News~\cite{zhang2015agnews}, SQuAD~\cite{rajpurkar2016squad},
+and GSM8K~\cite{cobbe2021gsm8k}.
+We compare Llama 3.2 3B, Qwen3 1.7B, Phi-3.5 mini, and Gemma 2 2B
+against hosted GPT-OSS-120B. We score yes/no, classification, and math
+by correctness. We use an LLM judge's binary extraction verdicts in the
+headline replay and token-level F1 for extraction in the live checks.
+
+\paragraph{Latency and energy.}
+We record time to first token and total response time. Local experiments
+cover native GPU, native CPU, unrestricted Docker, and Docker limited
+to two CPUs. Cloud experiments use Wi-Fi and a phone hotspot. We sample
+CPU package power via LibreHardwareMonitor and GPU board power via
+\texttt{nvidia-smi}. The Windows measurements use these host sensors.
+The proposal considered Kepler~\cite{kepler2026} for Linux container
+measurements. We integrate sampled power above an idle baseline.
+For energy in watt-hours, we calculate operational emissions as
+\[
+  C = \frac{E_{\mathrm{device}}}{1000} I_{\mathrm{edge}}
+    + \frac{E_{\mathrm{cloud}}}{1000} I_{\mathrm{cloud}},
+\]
+where the intensities are in grams of CO\textsubscript{2}e per kilowatt-hour.
+The cloud term is zero for local-only requests. For cloud calls, we
+compare a 0.24~Wh per-call proxy based on a median Gemini text
+prompt~\cite{elsworth2025google} with an estimate of 83.1~Wh per 1,000
+output tokens based on a GPT-OSS-120B GPU benchmark~\cite{luccioni2025gptoss}.
+The fixed-grid analysis
+uses 420~g/kWh for the edge and 350~g/kWh for the cloud, based on the
+EPA eGRID2023 MRO West and U.S. average rates~\cite{epa2023egrid},
+respectively. The hourly replay derives edge intensity by weighting
+direct emissions factors by the hourly 2024 MISO fuel mix from
+EIA-930~\cite{eia930}. The cloud intensity remains fixed because the
+grid supplying the hosted requests is unknown.
+
+\paragraph{Routing evaluation.}
+We compare always-local and always-cloud baselines with the task rule
+and confidence-based cascades. Cascade thresholds are tuned on one half of the questions
+to target a score within 0.02 of the always-cloud baseline, then
+evaluated on the held-out half. We repeat two-fold cross-validation
+50 times. We also compare against an oracle that uses the local answer
+when it is correct and falls back to the cloud otherwise. Selected
+policies are checked in live gateway runs.
+
+\section{Results}
+
+\paragraph{RQ1.}
+The cloud model led on the four benchmark tasks. Local strengths differed
+by model. Phi-3.5 mini reached 86\% on math versus 97\% for the cloud,
+and Gemma 2 reached 69\% on classification versus 75\% for the cloud.
+
+\paragraph{RQ2.}
+Median latency for Llama yes/no was 0.10~s on the laptop GPU and 0.42~s
+for the cloud over Wi-Fi. On math, the medians were 1.4~s on GPU,
+5.6~s on native CPU, 12.1~s in two-CPU Docker, and 0.78~s for cloud
+over Wi-Fi. The latency advantage depended on the task and execution
+profile.
+
+\paragraph{RQ3.}
+Table~\ref{tab:routing} shows the Llama GPU replay under the low
+cloud-energy scenario. The estimates include operational, embodied,
+and network emissions. The hourly edge intensity changed the
+carbon-only choice in the two-CPU Docker Llama math case under this
+scenario. GPU routing choices were the same across the hourly series.
+
+\paragraph{Live routing and injected delay.}
+In the recorded Llama live check over Wi-Fi, the task rule answered
+50 of 100 requests locally and had a median latency of 0.30~s.
+The task rule with a cascade answered 20 locally and had a median
+latency of 0.46~s. In a separate live experiment, adding 300~ms to
+each cloud call increased the task-rule median across completed
+requests from 0.29 to 0.38~s. The workload mixed local and cloud
+requests, so the overall median reflects both paths.
+
+\begin{table}[t]
+  \centering
+  \caption{Llama GPU replay over Wi-Fi using 0.24~Wh per cloud call
+  and midpoint embodied and network assumptions.}
+  \label{tab:routing}
+  \begin{tabular}{lrr}
+    \toprule
+    Policy & Mean task score & g CO\textsubscript{2}e/request \\
+    \midrule
+    Always local & 0.748 & 0.0088 \\
+    Fixed task rule & 0.858 & 0.047 \\
+    Task rule with cascade & 0.895 & 0.068 \\
+    Always cloud & 0.915 & 0.092 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Limitations}
+The device measurements come from one laptop. The fastest GPU requests
+are shorter than the 200~ms power polling interval, which limits the
+resolution of individual request energy estimates. Cloud energy and
+serving-grid intensity are scenario assumptions. Manufacturing and
+network emissions also use modeled inputs. The delayed live cascade run
+included 67 of the 100 planned requests, limiting comparisons across
+delay conditions.
+
+\section{Conclusion}
+Across the tested tasks, local GPU inference was fast for short
+answers, while cloud inference was faster on Llama's math workload.
+In replay, the task rule reduced estimated emissions at a larger
+quality cost, and the confidence cascade recovered much of the lost
+quality by using the cloud more often. Hourly edge intensity affected
+the route when local and cloud emissions were already close under the
+assumed cloud energy. The resulting trade-offs depend on the task,
+device configuration, confidence signal, and cloud energy scenario.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
