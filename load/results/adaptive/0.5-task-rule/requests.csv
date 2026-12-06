@@ -1,0 +1,201 @@
+arrivals,mix,rate,seed,id,task,tier,status,at,dispatched,completed,latency,deadline,missed,score,verdict,error,reason,on_time_correct,cloud_attempts,gco2_est
+poisson,uniform,0.5,1,0,yesno,cloud,200,0.034632,0.0363,0.1094,0.0748,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,1,math,cloud,200,0.48586799999999997,0.4866,0.5833,0.0975,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,2,math,cloud,200,0.832176,0.833,0.9282,0.096,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,3,classify,local,200,0.9028559999999999,0.9034,0.931,0.0281,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,4,classify,local,200,1.0670279999999999,1.0676,1.0815,0.0144,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,5,classify,local,200,1.210284,1.2112,1.2284,0.0181,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,6,extract,local,200,1.4633399999999999,1.4645,1.4871,0.0238,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,7,math,cloud,200,1.8364319999999998,1.839,1.9377,0.1013,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,8,yesno,cloud,200,1.860096,1.8612,1.9153,0.0552,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,9,yesno,cloud,200,1.8669959999999999,1.8681,1.9222,0.0552,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,10,math,cloud,200,2.300544,2.3026,2.4012,0.1006,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,11,classify,local,200,2.4366239999999997,2.4378,2.4529,0.0163,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,12,math,cloud,200,2.78142,2.7833,2.8834,0.102,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,13,yesno,cloud,200,2.781924,2.7841,2.8394,0.0575,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,14,classify,local,200,2.9234039999999997,2.9244,2.9375,0.0141,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,15,extract,local,200,3.230232,3.2313,3.2511,0.0209,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,16,yesno,cloud,200,3.2925839999999997,3.294,3.3478,0.0552,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,17,math,cloud,200,3.9898679999999995,3.9912,4.0879,0.098,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,18,math,cloud,200,4.545936,4.5476,4.6462,0.1002,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,19,yesno,cloud,200,4.553387999999999,4.5542,4.6097,0.0563,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,20,yesno,cloud,200,4.5595799999999995,4.5606,4.6144,0.0548,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,21,extract,local,200,4.746684,4.748,4.78,0.0333,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,22,math,cloud,200,5.418515999999999,5.4208,5.5205,0.102,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,23,classify,local,200,5.533716,5.5346,5.5488,0.0151,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,24,yesno,cloud,200,5.5923,5.5937,5.6491,0.0568,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,25,classify,local,200,5.723916,5.7257,5.7422,0.0182,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,26,yesno,cloud,200,5.730984,5.7318,5.7885,0.0575,0.24,0,0.0,FORMAT ERROR (no yes/no in reply),,quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,27,yesno,cloud,200,5.79114,5.7988,5.8688,0.0776,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,28,classify,local,200,5.929392,5.9315,5.9447,0.0153,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,29,classify,local,200,6.093743999999999,6.0976,6.1255,0.0318,0.24,0,0.0,FORMAT ERROR (no topic in reply),,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0005594808333333333
+poisson,uniform,0.5,1,30,yesno,cloud,200,6.157439999999999,6.1585,6.214,0.0565,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,31,yesno,cloud,200,6.22044,6.2214,6.2745,0.054,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,32,yesno,cloud,200,6.279696,6.2806,6.3355,0.0559,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,33,classify,local,200,6.427404,6.4281,6.4435,0.0161,0.24,0,0.0,FORMAT ERROR (no topic in reply),,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0005594808333333333
+poisson,uniform,0.5,1,34,classify,local,200,6.50952,6.5113,6.5247,0.0152,0.24,0,0.0,FORMAT ERROR (no topic in reply),,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0005594808333333333
+poisson,uniform,0.5,1,35,yesno,cloud,200,6.51474,6.5155,6.5711,0.0563,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,36,math,cloud,200,6.950951999999999,6.9549,7.0549,0.104,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,37,extract,local,200,7.146059999999999,7.1475,8.5925,1.4464,0.24,1,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0016456766666666665
+poisson,uniform,0.5,1,38,extract,local,200,7.392792,7.394,8.6098,1.217,0.24,1,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0016456766666666665
+poisson,uniform,0.5,1,39,yesno,cloud,200,7.4421479999999995,7.4434,7.4974,0.0553,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,40,math,cloud,200,8.617835999999999,8.6196,8.7157,0.0979,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,41,math,cloud,200,9.089604,9.0902,9.2095,0.1199,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,42,yesno,cloud,200,9.120528,9.1214,9.1745,0.054,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,43,classify,local,200,9.217608,9.2193,9.2329,0.0153,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,44,extract,local,200,9.5244,9.525,9.546,0.0216,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,45,extract,local,200,9.822479999999999,9.8243,9.8455,0.023,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,46,math,cloud,200,10.48386,10.4852,10.5828,0.0989,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,47,classify,local,200,10.615476,10.6162,10.6313,0.0158,0.24,0,0.0,FORMAT ERROR (no topic in reply),,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0005594808333333333
+poisson,uniform,0.5,1,48,math,cloud,200,11.040792,11.043,11.1426,0.1018,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,49,extract,local,200,11.307096,11.3096,11.3343,0.0272,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,50,classify,local,200,11.393856,11.395,11.4097,0.0159,0.24,0,0.0,FORMAT ERROR (no topic in reply),,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0005594808333333333
+poisson,uniform,0.5,1,51,extract,local,200,11.606424,11.6076,11.6282,0.0218,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,52,math,cloud,200,12.120299999999999,12.1226,12.2199,0.0996,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,53,math,cloud,200,12.569604,12.5751,12.6721,0.1025,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,54,extract,local,200,12.738504,12.7398,12.7621,0.0236,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,55,extract,local,200,12.9519,12.9529,12.9831,0.0312,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,56,yesno,cloud,429,12.960335999999998,12.9614,12.9754,0.0151,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,57,yesno,cloud,429,13.027067999999998,13.0288,13.0525,0.0254,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,58,math,cloud,429,13.410239999999998,13.4119,13.4233,0.0131,1.2,1,,,"{""error"": ""controlled quota rejection""}",quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,59,classify,local,200,13.538628,13.54,13.5549,0.0163,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,60,yesno,cloud,429,13.584228,13.5857,13.5962,0.012,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,61,extract,local,200,13.77522,13.7772,13.799,0.0238,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,62,extract,local,200,14.066628,14.068,14.09,0.0233,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,63,extract,local,200,14.335992,14.3377,14.3586,0.0226,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,64,classify,local,200,14.448672,14.45,14.465,0.0164,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,65,classify,local,200,14.58738,14.5922,14.6071,0.0197,0.24,0,0.0,FORMAT ERROR (no topic in reply),,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0005594808333333333
+poisson,uniform,0.5,1,66,extract,local,200,14.757816,14.7584,14.8029,0.0451,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,67,math,cloud,429,15.11952,15.1202,15.1337,0.0142,1.2,1,,,"{""error"": ""controlled quota rejection""}",quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,68,extract,local,200,15.296135999999999,15.2967,15.3196,0.0235,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,69,classify,local,200,15.416051999999999,15.4183,15.4341,0.018,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,70,classify,local,200,15.577512,15.5784,15.6154,0.0379,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,71,yesno,cloud,429,15.584724000000001,15.5865,15.5981,0.0133,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,72,yesno,cloud,429,15.595392,15.5961,15.6106,0.0152,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,73,extract,local,200,15.887064,15.8889,15.9108,0.0238,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,74,math,cloud,429,16.86762,16.8689,16.9037,0.036,1.2,1,,,"{""error"": ""controlled quota rejection""}",quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,75,extract,local,200,17.083476,17.0851,17.1079,0.0245,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,76,classify,local,200,17.203523999999998,17.205,17.2211,0.0176,0.24,0,0.0,FORMAT ERROR (no topic in reply),,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0005594808333333333
+poisson,uniform,0.5,1,77,yesno,cloud,429,17.248344,17.2499,17.2612,0.0128,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,78,extract,local,200,17.415779999999998,17.4165,17.4383,0.0225,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,79,math,cloud,429,18.380976,18.3828,18.3943,0.0133,1.2,1,,,"{""error"": ""controlled quota rejection""}",quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,80,math,cloud,429,18.734243999999997,18.7357,18.7461,0.0119,1.2,1,,,"{""error"": ""controlled quota rejection""}",quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,81,extract,local,200,18.920412,18.9214,18.944,0.0236,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,82,math,cloud,429,19.392768,19.3935,19.4057,0.013,1.2,1,,,"{""error"": ""controlled quota rejection""}",quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,83,yesno,cloud,429,19.456176,19.457,19.4677,0.0115,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,84,extract,local,200,19.62924,19.6307,19.6629,0.0337,0.24,0,0.0,FORMAT ERROR (empty answer),,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0016456766666666665
+poisson,uniform,0.5,1,85,math,cloud,200,20.360364,20.361,20.4598,0.0995,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,86,extract,local,200,20.567304,20.5698,20.6033,0.036,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,87,classify,local,200,20.714808,20.7167,20.733,0.0182,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,88,classify,local,200,20.790096,20.7905,20.8059,0.0158,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,89,extract,local,200,20.980667999999998,20.9888,21.0175,0.0368,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,90,math,cloud,200,21.7365,21.7384,21.8378,0.1013,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,91,yesno,cloud,200,21.737868,21.7405,21.795,0.0571,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,92,math,cloud,200,22.105284,22.1062,22.209,0.1037,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,93,math,cloud,200,22.517484,22.52,22.6175,0.1,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,94,math,cloud,200,23.039028,23.0405,23.154,0.115,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,95,extract,local,200,23.3628,23.3639,23.3884,0.0256,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,96,math,cloud,200,23.760288,23.7631,23.8602,0.0999,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,97,extract,local,200,23.935775999999997,23.9371,23.9576,0.0219,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,98,extract,local,200,24.13356,24.1347,24.1793,0.0457,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,99,classify,local,200,24.26682,24.2674,24.2819,0.0151,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,100,yesno,cloud,200,24.280692,24.2813,24.3518,0.0711,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,101,math,cloud,200,24.770364,24.7716,24.8695,0.0992,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,102,extract,local,200,24.972911999999997,24.9734,24.9965,0.0236,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,103,yesno,cloud,200,25.02642,25.0281,25.0824,0.056,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,104,extract,local,200,25.195055999999997,25.1961,25.2185,0.0235,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,105,classify,local,200,25.354271999999998,25.3549,25.3718,0.0175,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,106,classify,local,200,25.460184,25.4614,25.4755,0.0153,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,107,classify,local,200,25.562123999999997,25.5631,25.5782,0.0161,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,108,extract,local,200,25.747704,25.7487,25.7708,0.0231,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,109,extract,local,200,25.982135999999997,25.9843,26.0177,0.0356,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,110,extract,local,200,26.209632,26.2117,26.2349,0.0252,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,111,classify,local,200,26.356703999999997,26.3573,26.373,0.0163,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,112,yesno,cloud,200,26.363508,26.3638,26.4182,0.0547,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,113,yesno,cloud,200,26.426112,26.4268,26.4969,0.0708,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,114,yesno,cloud,200,26.472924,26.4732,26.5289,0.056,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,115,extract,local,200,26.683692,26.6846,26.7266,0.0429,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,116,math,cloud,200,27.157296,27.1586,27.2553,0.098,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,117,math,cloud,200,27.541692,27.5431,27.6424,0.1007,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,118,math,cloud,200,27.924504,27.9259,28.0397,0.1152,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,119,math,cloud,200,28.331352,28.3317,28.4292,0.0979,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,120,classify,local,200,28.402092,28.4032,28.4384,0.0363,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,121,math,cloud,200,28.844544,28.8449,28.9424,0.0979,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,122,extract,local,200,29.112899999999996,29.1146,29.1376,0.0247,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,123,yesno,cloud,200,29.133755999999998,29.1359,29.2009,0.0671,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,124,yesno,cloud,200,29.137787999999997,29.139,29.1921,0.0543,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,125,yesno,cloud,200,29.141316,29.143,29.1977,0.0564,0.24,0,0.0,FORMAT ERROR (no yes/no in reply),,quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,126,math,cloud,200,29.479452,29.483,29.5802,0.1008,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,127,yesno,cloud,200,29.548356,29.5543,29.62,0.0716,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,128,yesno,cloud,200,29.576183999999998,29.5768,29.629,0.0528,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,129,extract,local,200,29.811456,29.8123,29.8366,0.0251,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,130,classify,local,200,29.912796,29.9135,29.9276,0.0148,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,131,yesno,cloud,200,29.930087999999998,29.9325,29.9867,0.0566,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,132,yesno,cloud,200,29.971823999999998,29.973,30.0255,0.0537,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,133,extract,local,200,30.151692,30.1534,30.1753,0.0236,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,134,yesno,cloud,200,30.195876,30.1964,30.2709,0.0751,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,135,classify,local,200,30.272364,30.2733,30.3088,0.0365,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,136,extract,local,200,30.57078,30.572,30.5933,0.0225,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,137,classify,local,200,30.716316,30.7185,30.732,0.0156,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,138,classify,local,200,30.80958,30.8111,30.8245,0.0149,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,139,classify,local,200,30.963672,30.9642,30.978,0.0144,0.24,0,0.0,FORMAT ERROR (no topic in reply),,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0005594808333333333
+poisson,uniform,0.5,1,140,yesno,cloud,429,30.969407999999998,30.9712,30.9838,0.0144,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,141,classify,local,200,31.086683999999998,31.0874,31.1014,0.0148,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,142,classify,local,200,31.217807999999998,31.2198,31.2345,0.0167,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,143,yesno,cloud,429,31.267799999999998,31.2689,31.2789,0.0111,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,144,yesno,cloud,429,31.295436,31.296,31.3071,0.0116,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,145,math,cloud,429,31.847616,31.8497,31.865,0.0174,1.2,1,,,"{""error"": ""controlled quota rejection""}",quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,146,extract,local,200,32.01888,32.0205,32.043,0.0241,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,147,yesno,cloud,429,32.075171999999995,32.0765,32.1003,0.0252,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,148,extract,local,200,32.298492,32.2989,32.3413,0.0428,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,149,math,cloud,429,32.706132000000004,32.7071,32.7332,0.0271,1.2,1,,,"{""error"": ""controlled quota rejection""}",quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,150,yesno,cloud,429,32.711184,32.713,32.7469,0.0357,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,151,yesno,cloud,429,32.715504,32.7171,32.731,0.0155,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,152,yesno,cloud,429,32.75352,32.7549,32.7669,0.0134,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,153,extract,local,200,33.058032000000004,33.0588,33.0968,0.0388,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,154,yesno,cloud,429,33.099948,33.1004,33.133,0.033,0.24,1,,,"{""error"": ""controlled quota rejection""}",quality gate: yesno needs cloud; picked cloud (0.0840 g),0,1,0.0
+poisson,uniform,0.5,1,155,extract,local,200,33.392604,33.394,33.4137,0.0211,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,156,extract,local,200,33.664704,33.6656,33.6884,0.0237,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,157,extract,local,200,33.853536,33.8553,33.878,0.0244,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,158,yesno,cloud,200,33.913356,33.9161,33.9694,0.056,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,159,math,cloud,200,34.804463999999996,34.8066,34.9037,0.0992,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,160,math,cloud,200,35.188116,35.1899,35.3113,0.1232,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,161,extract,local,200,35.362572,35.3633,35.3843,0.0217,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,162,yesno,cloud,200,35.423196000000004,35.4235,35.4776,0.0544,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,163,extract,local,200,35.674127999999996,35.6746,35.6953,0.0212,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,164,classify,local,200,35.794692,35.7959,35.811,0.0163,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,165,extract,local,200,36.000527999999996,36.0021,36.0229,0.0224,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,166,classify,local,200,36.093528,36.0944,36.109,0.0154,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,167,extract,local,200,36.33276,36.3338,36.3816,0.0488,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,168,yesno,cloud,200,36.347304,36.3486,36.402,0.0547,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,169,classify,local,200,36.432432,36.4333,36.4471,0.0147,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,170,math,cloud,200,37.257792,37.2588,37.3556,0.0979,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,171,math,cloud,200,37.75788,37.7594,37.8564,0.0985,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,172,classify,local,200,37.845684,37.8462,37.8603,0.0146,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,173,math,cloud,200,38.315016,38.317,38.4142,0.0992,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,174,classify,local,200,38.4042,38.4065,38.4473,0.0431,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,175,math,cloud,200,39.076596,39.0777,39.1744,0.0978,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,176,extract,local,200,39.40346399999999,39.4057,39.426,0.0225,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,177,classify,local,200,39.532619999999994,39.5333,39.5472,0.0146,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,178,classify,local,200,39.602412,39.6031,39.623,0.0206,0.24,0,0.0,FORMAT ERROR (no topic in reply),,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0005594808333333333
+poisson,uniform,0.5,1,179,yesno,cloud,200,39.604464,39.6053,39.6635,0.0591,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,180,math,cloud,200,40.110768,40.1131,40.2093,0.0986,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,181,yesno,cloud,200,40.120056,40.1222,40.1751,0.055,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,182,math,cloud,200,40.53082799999999,40.5311,40.6294,0.0986,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,183,math,cloud,200,41.316936,41.3181,41.4155,0.0986,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,184,extract,local,200,41.51964,41.5207,41.5634,0.0438,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,185,yesno,cloud,200,41.564808,41.5655,41.6423,0.0775,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,186,math,cloud,200,42.0504,42.0518,42.1507,0.1003,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,187,math,cloud,200,42.924251999999996,42.9246,43.0225,0.0982,1.2,0,0.0,FORMAT ERROR (no 'Answer:' line),,quality gate: math needs cloud; picked cloud (0.0840 g),0,1,0.084
+poisson,uniform,0.5,1,188,extract,local,200,43.21644,43.2173,43.2383,0.0219,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,189,extract,local,200,43.387091999999996,43.3887,43.4106,0.0235,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,190,classify,local,200,43.501031999999995,43.5016,43.5144,0.0134,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,191,classify,local,200,43.60329599999999,43.6045,43.6177,0.0145,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,192,yesno,cloud,200,43.65858,43.6602,43.7391,0.0805,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,193,extract,local,200,43.927704,43.9296,43.9509,0.0232,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,194,classify,local,200,44.063856,44.0642,44.1044,0.0405,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333
+poisson,uniform,0.5,1,195,yesno,cloud,200,44.115648,44.1163,44.1873,0.0717,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,196,yesno,cloud,200,44.14212,44.1444,44.1978,0.0557,0.24,0,1.0,right,,quality gate: yesno needs cloud; picked cloud (0.0840 g),1,1,0.084
+poisson,uniform,0.5,1,197,extract,local,200,44.40528,44.407,44.4283,0.0231,0.24,0,1.0,right,,quality gate: extract ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0016456766666666665
+poisson,uniform,0.5,1,198,classify,local,200,44.489543999999995,44.492,44.5059,0.0163,0.24,0,0.0,FORMAT ERROR (no topic in reply),,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),0,0,0.0005594808333333333
+poisson,uniform,0.5,1,199,classify,local,200,44.655804,44.6581,44.6731,0.0173,0.24,0,1.0,right,,quality gate: classify ok locally; picked local (0.0084 g) over cloud (0.0840 g),1,0,0.0005594808333333333

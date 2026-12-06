@@ -121,19 +121,22 @@ Full tables in each `rq3_<model>.md`.
 ## Live runs with an injected cloud delay (Llama, GPU, gateway)
 
 The real gateway (`-cloud-delay`, `-power lhm,nvidia`, so device energy is measured inside the
-gateway) answered the same 100 questions through `rq1_eval.py`. Table: `rq3/results/delay/delay_summary.md`.
+gateway) was evaluated on the same intended 100 questions per configuration through `rq1_eval.py`.
+The following table describes the original sessions.
 
 | policy | cloud delay | score | answered locally | median s | mean s | gCO2e/req |
 |---|---|---|---|---|---|---|
 | task-rule | 0 ms | 0.871 | 50% | 0.29 | 0.37 | 0.043 |
 | rule+cascade | 0 ms | 0.905 | 24% | 0.44 | 0.48 | 0.064 |
 | task-rule | 300 ms | 0.870 (99 Q) | 51% | 0.38 | 0.50 | 0.042 |
-| rule+cascade | 300 ms | pending | | | | |
+| rule+cascade | 300 ms | 0.885 (67 Q) | 36% | 0.63 | 0.61 | — |
 
-The +300 ms rule+cascade run stopped at 67 of 100 questions when the Groq key hit its daily token
-limit (200k tokens/day for gpt-oss-120b); it will be finished when the limit resets.
-Live, +300 ms per cloud call raised task-rule's mean latency by 0.13 s (half its requests go to the
-cloud), in line with the offline sensitivity table.
+The +300 ms cascade session preserved 67 answers, 20 rows ending in HTTP 429, and 13 missing
+rows. Its gateway log contains 84 successful responses, so its original mean energy and carbon
+cannot be attributed to the 67 answers. Across the questions answered in both conditions,
+task-rule's mean latency increased by 0.137 s over 99 matched prompts and rule+cascade's by
+0.246 s over 67 matched prompts. See the [live delay analysis](../results/delay/delay_summary.md)
+for the original coverage, score bounds, and separately logged follow-up results.
 
 ## Limits
 

@@ -1,0 +1,201 @@
+arrivals,mix,rate,seed,id,task,tier,status,at,dispatched,completed,latency,deadline,missed,score,verdict,error
+poisson,uniform,2,1,0,yesno,cloud,200,0.0721,0.0727,0.5772,0.5051,2,0,0.0,WRONG,
+poisson,uniform,2,1,1,math,cloud,200,1.0122,1.0127,1.8715,0.8593,10,0,1.0,right,
+poisson,uniform,2,1,2,math,cloud,200,1.7337,1.7343,2.3689,0.6352,10,0,1.0,right,
+poisson,uniform,2,1,3,classify,local,200,1.8809,1.8814,2.2532,0.3723,2,0,1.0,right,
+poisson,uniform,2,1,4,classify,local,200,2.223,2.2235,2.3492,0.1262,2,0,1.0,right,
+poisson,uniform,2,1,5,classify,local,200,2.5214,2.5219,2.5957,0.0743,2,0,0.0,WRONG,
+poisson,uniform,2,1,6,extract,local,200,3.0486,3.0492,3.177,0.1284,2,0,1.0,right,
+poisson,uniform,2,1,7,math,cloud,200,3.8259,3.8261,4.6046,0.7787,10,0,1.0,right,
+poisson,uniform,2,1,8,yesno,cloud,200,3.8752,3.8755,4.399,0.5238,2,0,1.0,right,
+poisson,uniform,2,1,9,yesno,cloud,200,3.8896,3.8902,4.2362,0.3466,2,0,1.0,right,
+poisson,uniform,2,1,10,math,cloud,200,4.7928,4.7934,5.4244,0.6316,10,0,1.0,right,
+poisson,uniform,2,1,11,classify,local,200,5.0763,5.0769,5.3012,0.2249,2,0,1.0,right,
+poisson,uniform,2,1,12,math,cloud,200,5.7946,5.7952,6.7414,0.9468,10,0,1.0,right,
+poisson,uniform,2,1,13,yesno,cloud,200,5.7957,5.796,6.3225,0.5268,2,0,1.0,right,
+poisson,uniform,2,1,14,classify,local,200,6.0904,6.0908,6.2287,0.1383,2,0,1.0,right,
+poisson,uniform,2,1,15,extract,local,200,6.7297,6.7305,7.1291,0.3994,2,0,0.9523809523809523,F1=0.95,
+poisson,uniform,2,1,16,yesno,cloud,200,6.8595,6.8601,7.2974,0.4379,2,0,1.0,right,
+poisson,uniform,2,1,17,math,cloud,200,8.3122,8.3126,9.4118,1.0996,10,0,1.0,right,
+poisson,uniform,2,1,18,math,cloud,200,9.4707,9.471,10.1297,0.659,10,0,1.0,right,
+poisson,uniform,2,1,19,yesno,cloud,200,9.4862,9.4869,9.7903,0.3041,2,0,1.0,right,
+poisson,uniform,2,1,20,yesno,cloud,200,9.4991,9.4999,9.7926,0.2935,2,0,1.0,right,
+poisson,uniform,2,1,21,extract,local,200,9.8889,9.8896,10.285,0.3961,2,0,1.0,right,
+poisson,uniform,2,1,22,math,cloud,200,11.2886,11.2892,12.0041,0.7155,10,0,1.0,right,
+poisson,uniform,2,1,23,classify,local,200,11.5286,11.5291,11.6306,0.102,2,0,1.0,right,
+poisson,uniform,2,1,24,yesno,cloud,200,11.6506,11.651,12.0204,0.3698,2,0,1.0,right,
+poisson,uniform,2,1,25,classify,local,200,11.9248,11.9251,12.0067,0.0819,2,0,1.0,right,
+poisson,uniform,2,1,26,yesno,cloud,200,11.9396,11.9401,12.3548,0.4152,2,0,1.0,right,
+poisson,uniform,2,1,27,yesno,cloud,200,12.0649,12.0657,12.5157,0.4508,2,0,1.0,right,
+poisson,uniform,2,1,28,classify,local,200,12.3529,12.3533,12.4446,0.0917,2,0,0.0,WRONG,
+poisson,uniform,2,1,29,classify,local,200,12.6953,12.6956,12.7939,0.0986,2,0,1.0,right,
+poisson,uniform,2,1,30,yesno,cloud,200,12.828,12.8287,13.4244,0.5964,2,0,1.0,right,
+poisson,uniform,2,1,31,yesno,cloud,200,12.9592,12.9598,13.332,0.3728,2,0,1.0,right,
+poisson,uniform,2,1,32,yesno,cloud,200,13.0827,13.083,13.3796,0.2969,2,0,1.0,right,
+poisson,uniform,2,1,33,classify,local,200,13.3904,13.3909,13.544,0.1536,2,0,1.0,right,
+poisson,uniform,2,1,34,classify,local,200,13.5615,13.5618,13.6955,0.134,2,0,1.0,right,
+poisson,uniform,2,1,35,yesno,cloud,200,13.5724,13.5728,13.9653,0.3929,2,0,1.0,right,
+poisson,uniform,2,1,36,math,cloud,200,14.4811,14.4818,15.1636,0.6825,10,0,1.0,right,
+poisson,uniform,2,1,37,extract,cloud,200,14.8876,14.8882,15.5224,0.6348,2,0,0.5,F1=0.50,
+poisson,uniform,2,1,38,extract,local,200,15.4016,15.4021,15.5588,0.1572,2,0,1.0,right,
+poisson,uniform,2,1,39,yesno,cloud,200,15.5045,15.5049,15.8357,0.3312,2,0,1.0,right,
+poisson,uniform,2,1,40,math,cloud,200,17.9538,17.9543,18.4223,0.4685,10,0,1.0,right,
+poisson,uniform,2,1,41,math,cloud,200,18.9367,18.9373,19.8479,0.9112,10,0,1.0,right,
+poisson,uniform,2,1,42,yesno,cloud,429,19.0011,19.0017,19.0549,0.0538,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7493, Req"
+poisson,uniform,2,1,43,classify,local,200,19.2034,19.204,19.4974,0.294,2,0,1.0,right,
+poisson,uniform,2,1,44,extract,local,200,19.8425,19.843,20.0249,0.1824,2,0,0.8333333333333333,F1=0.83,
+poisson,uniform,2,1,45,extract,local,200,20.4635,20.4638,20.7213,0.2578,2,0,0.3076923076923077,F1=0.31,
+poisson,uniform,2,1,46,math,cloud,200,21.8414,21.8421,22.8997,1.0583,10,0,1.0,right,
+poisson,uniform,2,1,47,classify,local,200,22.1156,22.116,22.2157,0.1001,2,0,1.0,right,
+poisson,uniform,2,1,48,math,cloud,200,23.0017,23.0023,24.1075,1.1058,10,0,1.0,right,
+poisson,uniform,2,1,49,extract,local,200,23.5564,23.5569,24.0377,0.4813,2,0,0.0,WRONG,
+poisson,uniform,2,1,50,classify,local,200,23.7372,23.7379,24.1153,0.3781,2,0,1.0,right,
+poisson,uniform,2,1,51,extract,local,200,24.1801,24.1805,24.3328,0.1527,2,0,1.0,right,
+poisson,uniform,2,1,52,math,cloud,429,25.2506,25.2508,25.48,0.2294,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7470, Req"
+poisson,uniform,2,1,53,math,cloud,429,26.1867,26.1873,26.2199,0.0332,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7356, Req"
+poisson,uniform,2,1,54,extract,local,200,26.5386,26.5389,26.8974,0.3588,2,0,0.6666666666666666,F1=0.67,
+poisson,uniform,2,1,55,extract,local,200,26.9831,26.9836,27.1133,0.1302,2,0,1.0,right,
+poisson,uniform,2,1,56,yesno,cloud,429,27.0007,27.0009,27.0402,0.0395,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7248, Req"
+poisson,uniform,2,1,57,yesno,cloud,200,27.1397,27.1403,27.5132,0.3735,2,0,1.0,right,
+poisson,uniform,2,1,58,math,cloud,429,27.938,27.9388,27.9721,0.0341,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7367, Req"
+poisson,uniform,2,1,59,classify,local,200,28.2055,28.206,28.2903,0.0848,2,0,1.0,right,
+poisson,uniform,2,1,60,yesno,cloud,429,28.3005,28.3011,28.3546,0.0541,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7316, Req"
+poisson,uniform,2,1,61,extract,cloud,429,28.6984,28.6988,28.8663,0.1679,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7248, Req"
+poisson,uniform,2,1,62,extract,local,200,29.3055,29.306,29.4884,0.1829,2,0,1.0,right,
+poisson,uniform,2,1,63,extract,local,200,29.8666,29.8668,30.1046,0.238,2,0,0.6666666666666666,F1=0.67,
+poisson,uniform,2,1,64,classify,local,200,30.1014,30.1019,30.2257,0.1243,2,0,1.0,right,
+poisson,uniform,2,1,65,classify,local,200,30.3904,30.391,30.4916,0.1012,2,0,1.0,right,
+poisson,uniform,2,1,66,extract,local,200,30.7455,30.7459,30.9007,0.1552,2,0,1.0,right,
+poisson,uniform,2,1,67,math,cloud,200,31.499,31.4993,32.2911,0.7921,10,0,1.0,right,
+poisson,uniform,2,1,68,extract,cloud,429,31.867,31.8674,32.0189,0.1519,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7535, Req"
+poisson,uniform,2,1,69,classify,local,200,32.1168,32.1173,32.2017,0.0849,2,0,1.0,right,
+poisson,uniform,2,1,70,classify,local,200,32.4532,32.4536,32.5611,0.1079,2,0,1.0,right,
+poisson,uniform,2,1,71,yesno,cloud,200,32.4682,32.4684,32.7984,0.3302,2,0,1.0,right,
+poisson,uniform,2,1,72,yesno,cloud,429,32.4904,32.4908,32.5232,0.0328,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7940, Req"
+poisson,uniform,2,1,73,extract,local,200,33.098,33.0985,33.287,0.189,2,0,1.0,right,
+poisson,uniform,2,1,74,math,cloud,200,35.1409,35.1416,36.6234,1.4825,10,0,1.0,right,
+poisson,uniform,2,1,75,extract,local,200,35.5906,35.5913,35.8842,0.2936,2,0,1.0,right,
+poisson,uniform,2,1,76,classify,local,200,35.8407,35.8411,35.9769,0.1362,2,0,1.0,right,
+poisson,uniform,2,1,77,yesno,cloud,429,35.9341,35.9346,35.9667,0.0326,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7784, Req"
+poisson,uniform,2,1,78,extract,local,200,36.2829,36.2836,36.4147,0.1318,2,0,0.0,WRONG,
+poisson,uniform,2,1,79,math,cloud,429,38.2937,38.294,38.3265,0.0328,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7514, Req"
+poisson,uniform,2,1,80,math,cloud,429,39.0297,39.0305,39.0746,0.0449,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7415, Req"
+poisson,uniform,2,1,81,extract,local,200,39.4175,39.4183,39.7892,0.3717,2,0,1.0,right,
+poisson,uniform,2,1,82,math,cloud,200,40.4016,40.4023,41.0406,0.639,10,0,1.0,right,
+poisson,uniform,2,1,83,yesno,cloud,429,40.5337,40.5341,40.5667,0.033,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7860, Req"
+poisson,uniform,2,1,84,extract,local,200,40.8942,40.8947,41.0556,0.1614,2,0,1.0,right,
+poisson,uniform,2,1,85,math,cloud,429,42.4174,42.4183,42.4633,0.0459,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7300, Req"
+poisson,uniform,2,1,86,extract,local,200,42.8485,42.849,43.0741,0.2256,2,0,1.0,right,
+poisson,uniform,2,1,87,classify,local,200,43.1558,43.1562,43.2955,0.1397,2,0,1.0,right,
+poisson,uniform,2,1,88,classify,local,200,43.3127,43.3133,43.4492,0.1365,2,0,1.0,right,
+poisson,uniform,2,1,89,extract,local,200,43.7097,43.7105,44.0217,0.312,2,0,0.16666666666666669,F1=0.17,
+poisson,uniform,2,1,90,math,cloud,200,45.2844,45.2848,45.9441,0.6597,10,0,1.0,right,
+poisson,uniform,2,1,91,yesno,cloud,429,45.2872,45.2877,45.3365,0.0493,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7641, Req"
+poisson,uniform,2,1,92,math,cloud,200,46.0527,46.053,46.6454,0.5927,10,0,1.0,right,
+poisson,uniform,2,1,93,math,cloud,429,46.9114,46.912,46.9613,0.0499,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7455, Req"
+poisson,uniform,2,1,94,math,cloud,200,47.998,47.9988,49.0715,1.0735,10,0,1.0,right,
+poisson,uniform,2,1,95,extract,local,200,48.6725,48.6729,49.2206,0.5481,2,0,0.9473684210526316,F1=0.95,
+poisson,uniform,2,1,96,math,cloud,429,49.5006,49.5014,49.545,0.0444,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7619, Req"
+poisson,uniform,2,1,97,extract,local,200,49.8662,49.8665,50.0929,0.2267,2,0,0.25,F1=0.25,
+poisson,uniform,2,1,98,extract,local,200,50.2782,50.2785,50.4015,0.1233,2,0,1.0,right,
+poisson,uniform,2,1,99,classify,local,200,50.5559,50.5565,50.655,0.0991,2,0,0.0,WRONG,
+poisson,uniform,2,1,100,yesno,cloud,429,50.5848,50.5853,50.6382,0.0534,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7473, Req"
+poisson,uniform,2,1,101,math,cloud,429,51.6049,51.6056,51.639,0.0341,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7339, Req"
+poisson,uniform,2,1,102,extract,local,200,52.0269,52.0274,52.3691,0.3422,2,0,0.18181818181818182,F1=0.18,
+poisson,uniform,2,1,103,yesno,cloud,200,52.1384,52.1391,52.5416,0.4032,2,0,1.0,right,
+poisson,uniform,2,1,104,extract,local,200,52.4897,52.4902,52.707,0.2173,2,0,1.0,right,
+poisson,uniform,2,1,105,classify,cloud,429,52.8214,52.8221,52.9463,0.1249,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7422, Req"
+poisson,uniform,2,1,106,classify,local,200,53.0421,53.0428,53.1409,0.0988,2,0,1.0,right,
+poisson,uniform,2,1,107,classify,local,200,53.2544,53.255,53.3299,0.0755,2,0,1.0,right,
+poisson,uniform,2,1,108,extract,local,200,53.641,53.6417,53.7784,0.1374,2,0,0.8,F1=0.80,
+poisson,uniform,2,1,109,extract,local,200,54.1295,54.1299,54.2916,0.1621,2,0,1.0,right,
+poisson,uniform,2,1,110,extract,local,200,54.6034,54.6043,54.764,0.1606,2,0,0.0,WRONG,
+poisson,uniform,2,1,111,classify,local,200,54.9098,54.9102,54.9927,0.0829,2,0,1.0,right,
+poisson,uniform,2,1,112,yesno,cloud,200,54.924,54.9246,55.4443,0.5203,2,0,1.0,right,
+poisson,uniform,2,1,113,yesno,cloud,429,55.0544,55.0548,55.0865,0.0321,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7863, Req"
+poisson,uniform,2,1,114,yesno,cloud,429,55.1519,55.1525,55.197,0.0451,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7848, Req"
+poisson,uniform,2,1,115,extract,local,200,55.591,55.5916,55.7196,0.1286,2,0,1.0,right,
+poisson,uniform,2,1,116,math,cloud,200,56.5777,56.5785,57.4808,0.9031,10,0,1.0,right,
+poisson,uniform,2,1,117,math,cloud,429,57.3785,57.3791,57.4115,0.033,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7722, Req"
+poisson,uniform,2,1,118,math,cloud,429,58.176,58.1763,58.2322,0.0562,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7482, Req"
+poisson,uniform,2,1,119,math,cloud,429,59.0236,59.0241,59.0577,0.0341,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7372, Req"
+poisson,uniform,2,1,120,classify,local,200,59.171,59.1714,59.3691,0.1981,2,0,0.0,WRONG,
+poisson,uniform,2,1,121,math,cloud,200,60.0928,60.0936,60.6253,0.5325,10,0,1.0,right,
+poisson,uniform,2,1,122,extract,local,200,60.6519,60.6522,60.7606,0.1087,2,0,1.0,right,
+poisson,uniform,2,1,123,yesno,cloud,429,60.6953,60.6957,60.758,0.0627,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7444, Req"
+poisson,uniform,2,1,124,yesno,cloud,429,60.7037,60.704,60.8035,0.0998,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7438, Req"
+poisson,uniform,2,1,125,yesno,cloud,429,60.7111,60.7116,60.7695,0.0584,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7442, Req"
+poisson,uniform,2,1,126,math,cloud,429,61.4155,61.4157,61.4705,0.055,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7349, Req"
+poisson,uniform,2,1,127,yesno,cloud,429,61.5591,61.5597,61.6121,0.053,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7330, Req"
+poisson,uniform,2,1,128,yesno,cloud,429,61.617,61.6173,61.674,0.057,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7322, Req"
+poisson,uniform,2,1,129,extract,local,200,62.1072,62.1075,62.5064,0.3992,2,0,0.375,F1=0.38,
+poisson,uniform,2,1,130,classify,local,200,62.3183,62.3189,62.5865,0.2682,2,0,1.0,right,
+poisson,uniform,2,1,131,yesno,cloud,429,62.3543,62.3548,62.3894,0.0351,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7227, Req"
+poisson,uniform,2,1,132,yesno,cloud,429,62.4413,62.4417,62.4949,0.0536,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7212, Req"
+poisson,uniform,2,1,133,extract,local,200,62.816,62.8163,63.0554,0.2394,2,0,1.0,right,
+poisson,uniform,2,1,134,yesno,cloud,200,62.9081,62.9086,63.5307,0.6226,2,0,1.0,right,
+poisson,uniform,2,1,135,classify,local,200,63.0674,63.068,63.1594,0.092,2,0,1.0,right,
+poisson,uniform,2,1,136,extract,local,200,63.6891,63.6896,63.8451,0.156,2,0,0.8,F1=0.80,
+poisson,uniform,2,1,137,classify,local,200,63.9923,63.9929,64.0938,0.1015,2,0,1.0,right,
+poisson,uniform,2,1,138,classify,local,200,64.1866,64.1869,64.2708,0.0842,2,0,1.0,right,
+poisson,uniform,2,1,139,classify,local,200,64.5076,64.5081,64.5974,0.0898,2,0,0.0,WRONG,
+poisson,uniform,2,1,140,yesno,cloud,429,64.5196,64.5199,64.5999,0.0803,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7274, Req"
+poisson,uniform,2,1,141,classify,local,200,64.7639,64.7644,64.8577,0.0938,2,0,1.0,right,
+poisson,uniform,2,1,142,classify,local,200,65.0371,65.0374,65.1534,0.1163,2,0,1.0,right,
+poisson,uniform,2,1,143,yesno,cloud,429,65.1412,65.1418,65.1983,0.0571,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7195, Req"
+poisson,uniform,2,1,144,yesno,cloud,200,65.1988,65.1994,65.6699,0.4711,2,0,1.0,right,
+poisson,uniform,2,1,145,math,cloud,429,66.3492,66.3495,66.4481,0.0989,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7403, Req"
+poisson,uniform,2,1,146,extract,local,200,66.706,66.7065,66.9411,0.2351,2,0,0.6666666666666666,F1=0.67,
+poisson,uniform,2,1,147,yesno,cloud,429,66.8233,66.824,66.9451,0.1218,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7338, Req"
+poisson,uniform,2,1,148,extract,local,200,67.2885,67.2891,67.5377,0.2492,2,0,0.6153846153846153,F1=0.62,
+poisson,uniform,2,1,149,math,cloud,200,68.1378,68.1384,68.7913,0.6535,10,0,1.0,right,
+poisson,uniform,2,1,150,yesno,cloud,429,68.1483,68.1493,68.1995,0.0512,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7821, Req"
+poisson,uniform,2,1,151,yesno,cloud,429,68.1573,68.1576,68.2548,0.0975,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7814, Req"
+poisson,uniform,2,1,152,yesno,cloud,429,68.2365,68.2372,68.2994,0.0629,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7808, Req"
+poisson,uniform,2,1,153,extract,local,200,68.8709,68.8716,68.9986,0.1277,2,0,1.0,right,
+poisson,uniform,2,1,154,yesno,cloud,429,68.9582,68.9588,69.0315,0.0733,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7483, Req"
+poisson,uniform,2,1,155,extract,local,200,69.5679,69.5682,69.7787,0.2108,2,0,1.0,right,
+poisson,uniform,2,1,156,extract,local,200,70.1348,70.1352,70.3207,0.1859,2,0,0.8571428571428571,F1=0.86,
+poisson,uniform,2,1,157,extract,local,200,70.5282,70.5285,70.6929,0.1647,2,0,1.0,right,
+poisson,uniform,2,1,158,yesno,cloud,200,70.6528,70.6536,71.1515,0.4987,2,0,0.0,WRONG,
+poisson,uniform,2,1,159,math,cloud,200,72.5093,72.51,73.3428,0.8335,10,0,1.0,right,
+poisson,uniform,2,1,160,math,cloud,429,73.3086,73.3094,73.377,0.0684,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7500, Req"
+poisson,uniform,2,1,161,extract,local,200,73.672,73.6725,74.3719,0.6999,2,0,0.0,WRONG,
+poisson,uniform,2,1,162,yesno,cloud,429,73.7983,73.7989,73.8982,0.0999,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7431, Req"
+poisson,uniform,2,1,163,extract,local,200,74.3211,74.3216,74.6521,0.331,2,0,0.0,WRONG,
+poisson,uniform,2,1,164,classify,local,200,74.5723,74.5728,74.7227,0.1504,2,0,1.0,right,
+poisson,uniform,2,1,165,extract,local,200,75.0011,75.0014,75.2796,0.2785,2,0,0.2857142857142857,F1=0.29,
+poisson,uniform,2,1,166,classify,local,200,75.1949,75.1953,75.3532,0.1583,2,0,1.0,right,
+poisson,uniform,2,1,167,extract,local,200,75.6933,75.6937,76.0221,0.3288,2,0,1.0,right,
+poisson,uniform,2,1,168,yesno,cloud,429,75.7236,75.7239,75.7645,0.0409,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7183, Req"
+poisson,uniform,2,1,169,classify,local,200,75.9009,75.9016,76.1035,0.2026,2,0,1.0,right,
+poisson,uniform,2,1,170,math,cloud,200,77.6204,77.6209,78.6959,1.0755,10,0,1.0,right,
+poisson,uniform,2,1,171,math,cloud,200,78.6623,78.6629,79.5999,0.9376,10,0,1.0,right,
+poisson,uniform,2,1,172,classify,local,200,78.8452,78.8458,79.1233,0.2781,2,0,1.0,right,
+poisson,uniform,2,1,173,math,cloud,429,79.823,79.8241,79.8644,0.0414,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7715, Req"
+poisson,uniform,2,1,174,classify,local,200,80.0088,80.0091,80.1531,0.1443,2,0,1.0,right,
+poisson,uniform,2,1,175,math,cloud,429,81.4096,81.4108,81.4827,0.0731,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7499, Req"
+poisson,uniform,2,1,176,extract,local,200,82.0905,82.091,82.4895,0.399,2,0,1.0,right,
+poisson,uniform,2,1,177,classify,local,200,82.3596,82.3598,82.5678,0.2082,2,0,0.0,WRONG,
+poisson,uniform,2,1,178,classify,local,200,82.505,82.5056,82.6551,0.1501,2,0,1.0,right,
+poisson,uniform,2,1,179,yesno,cloud,429,82.5093,82.5097,82.5448,0.0355,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7357, Req"
+poisson,uniform,2,1,180,math,cloud,200,83.5641,83.5648,83.9509,0.3868,10,0,1.0,right,
+poisson,uniform,2,1,181,yesno,cloud,429,83.5834,83.5838,83.6391,0.0557,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7959, Req"
+poisson,uniform,2,1,182,math,cloud,200,84.4392,84.4399,85.1308,0.6916,10,0,1.0,right,
+poisson,uniform,2,1,183,math,cloud,429,86.077,86.0776,86.2931,0.2161,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7463, Req"
+poisson,uniform,2,1,184,extract,local,200,86.4993,86.5005,86.8939,0.3946,2,0,1.0,right,
+poisson,uniform,2,1,185,yesno,cloud,429,86.5933,86.5939,86.72,0.1267,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7398, Req"
+poisson,uniform,2,1,186,math,cloud,200,87.605,87.6057,88.1619,0.5569,10,0,1.0,right,
+poisson,uniform,2,1,187,math,cloud,429,89.4255,89.4264,89.4712,0.0457,10,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7289, Req"
+poisson,uniform,2,1,188,extract,cloud,200,90.0343,90.0347,91.0194,0.9851,2,0,0.5714285714285715,F1=0.57,
+poisson,uniform,2,1,189,extract,local,200,90.3898,90.3905,90.6484,0.2586,2,0,0.6666666666666666,F1=0.67,
+poisson,uniform,2,1,190,classify,local,200,90.6272,90.6278,90.7421,0.1149,2,0,1.0,right,
+poisson,uniform,2,1,191,classify,local,200,90.8402,90.8409,90.9408,0.1006,2,0,1.0,right,
+poisson,uniform,2,1,192,yesno,cloud,429,90.9554,90.9558,91.0287,0.0733,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7458, Req"
+poisson,uniform,2,1,193,extract,local,200,91.516,91.5165,92.5504,1.0344,2,0,0.02985074626865672,F1=0.03,
+poisson,uniform,2,1,194,classify,local,200,91.7997,91.8001,92.6281,0.8284,2,0,0.0,WRONG,
+poisson,uniform,2,1,195,yesno,cloud,429,91.9076,91.9081,91.9585,0.0509,2,1,,,"{""error"":{""message"":""Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m5ttazq8exrbrnjgkmbm5raj` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7334, Req"
+poisson,uniform,2,1,196,yesno,cloud,200,91.9628,91.9632,92.5266,0.5638,2,0,1.0,right,
+poisson,uniform,2,1,197,extract,local,200,92.511,92.5115,92.8844,0.3734,2,0,0.3076923076923077,F1=0.31,
+poisson,uniform,2,1,198,classify,local,200,92.6865,92.6871,92.9617,0.2752,2,0,1.0,right,
+poisson,uniform,2,1,199,classify,local,200,93.0329,93.0338,93.1386,0.1057,2,0,1.0,right,

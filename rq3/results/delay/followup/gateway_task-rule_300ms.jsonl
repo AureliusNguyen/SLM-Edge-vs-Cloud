@@ -1,0 +1,1 @@
+{"energy_j":-13.025697679440004,"energy_wh_est":0.24,"forced":"","gco2e_est":0.084,"gco2e_measured":0.08248033527073201,"latency_ms":1488,"policy":"task-rule","power_source":"lhm+nvidia","reason":"quality gate: math needs cloud; picked cloud (0.0840 g)","status":200,"task":"math","tier":"cloud","tiers_called":["cloud"],"time":"2026-12-06T00:25:43.3568767Z"}

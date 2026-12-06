@@ -20,6 +20,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/url"
 	"os"
 	"strings"
 	"sync"
@@ -34,6 +35,11 @@ func main() {
 	ollamaURL := flag.String("ollama", "http://localhost:11434", "local Ollama base URL")
 	localModel := flag.String("local-model", "llama3.2:3b", "Ollama model for the local tier")
 	cloudModel := flag.String("cloud-model", "openai/gpt-oss-120b", "Groq model for the cloud tier")
+	cloudURL := flag.String("cloud-url", "https://api.groq.com/openai", "cloud base URL (overrides must use loopback)")
+	taskConfig := flag.String("task-config", "", "JSON with models by task, fitted local tasks and thresholds")
+	queueSpill := flag.Bool("queue-spill", false, "send local work to cloud when predicted to miss the deadline")
+	quotaFallback := flag.Bool("quota-fallback", false, "use local fallback on cloud 429 and during cooldown")
+	timeScale := flag.Float64("local-time-scale", 1, "timing scale for controlled trace replay")
 	logPath := flag.String("log", "requests.jsonl", "JSONL request log")
 	policy := flag.String("policy", policyTaskRule, "task-rule | rule+cascade | cascade")
 	thresholdsPath := flag.String("thresholds", "", "cascade thresholds JSON from rq3_sim.py (needed by the cascades)")
@@ -44,19 +50,34 @@ func main() {
 	idleFor := flag.Duration("idle", 15*time.Second, "how long to measure idle power at start-up")
 	flag.Parse()
 	var thresholds map[string]*float64
+	var tasks taskConfiguration
+	if *taskConfig != "" {
+		data, err := os.ReadFile(*taskConfig)
+		if err != nil {
+			log.Fatal(err)
+		}
+		if err := json.Unmarshal(data, &tasks); err != nil {
+			log.Fatal(err)
+		}
+		thresholds = tasks.Thresholds
+	}
+	if !(*timeScale > 0 && *timeScale <= 1) {
+		log.Fatal("-local-time-scale must be within (0, 1]")
+	}
 
 	switch *policy {
 	case policyTaskRule:
 	case policyRuleCascade, policyCascade:
-		if *thresholdsPath == "" {
+		if *thresholdsPath == "" && len(thresholds) == 0 {
 			log.Fatalf("-policy %s needs -thresholds", *policy)
 		}
 
-		var err error
-		thresholds, err = loadThresholds(*thresholdsPath)
-
-		if err != nil {
-			log.Fatal(err)
+		if *thresholdsPath != "" {
+			var err error
+			thresholds, err = loadThresholds(*thresholdsPath)
+			if err != nil {
+				log.Fatal(err)
+			}
 		}
 	default:
 		log.Fatalf("unknown -policy %q", *policy)
@@ -65,7 +86,13 @@ func main() {
 	// TrimSpace drops the \r a Windows-edited .env leaves behind.
 	key := strings.TrimSpace(os.Getenv("GROQ_API_KEY"))
 
-	if key == "" {
+	if *cloudURL != "https://api.groq.com/openai" {
+		u, err := url.Parse(*cloudURL)
+		if err != nil || u.Scheme != "http" || (u.Hostname() != "127.0.0.1" && u.Hostname() != "::1") || u.User != nil {
+			log.Fatal("cloud URL overrides must be HTTP loopback URLs")
+		}
+		key = ""
+	} else if key == "" {
 		log.Fatal("GROQ_API_KEY is not set")
 	}
 
@@ -92,7 +119,7 @@ func main() {
 	}
 
 	cloud, err := loadbalancer.New(loadbalancer.Config{
-		Backends:  []loadbalancer.Backend{{ID: "groq", URL: "https://api.groq.com/openai"}},
+		Backends:  []loadbalancer.Backend{{ID: "groq", URL: *cloudURL}},
 		Picker:    strategy.NewRoundRobin(),
 		Transport: delayed{delay: *cloudDelay, base: bearer{key: key, base: loadbalancer.NewTransport()}},
 		OnResult:  logUpstreamError,
@@ -111,6 +138,12 @@ func main() {
 		log.Fatal(err)
 	}
 
+	if tasks.LocalTasks != nil {
+		r.localTasks = make(map[string]bool)
+		for _, task := range tasks.LocalTasks {
+			r.localTasks[task] = true
+		}
+	}
 	logFile, err := os.OpenFile(*logPath, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
 
 	if err != nil {
@@ -125,6 +158,8 @@ func main() {
 		log:        json.NewEncoder(logFile),
 		policy:     *policy,
 		thresholds: thresholds,
+		taskModels: tasks.Models,
+		adaptive:   &adaptiveRouting{spill: *queueSpill, quota: *quotaFallback, scale: *timeScale},
 	}
 
 	if g.power, err = newPowerMeter(*powerSpec, *lhmURL, *lhmSensor, 200*time.Millisecond); err != nil {
@@ -152,12 +187,17 @@ type gateway struct {
 
 	policy     string
 	thresholds map[string]*float64
+	taskModels map[string]string
+	adaptive   *adaptiveRouting
 	power      *powerMeter // nil: no power measurement
 }
 
 func (g *gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	start := time.Now()
 	task, forced := r.Header.Get("X-Task-Type"), r.Header.Get("X-Force-Tier")
+	if g.adaptive != nil {
+		r = r.WithContext(context.WithValue(r.Context(), deadlineKey{}, start.Add(g.adaptive.budget(r, task))))
+	}
 
 	if g.power != nil {
 		g.power.begin()
@@ -184,6 +224,7 @@ func (g *gateway) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 
 	entry := map[string]any{
+		"request_id": r.Header.Get("X-Request-ID"), "local_model": g.modelFor("local", task),
 		"time": start.UTC().Format(time.RFC3339Nano), "task": task, "forced": forced, "policy": g.policyName(),
 		"tier": tier, "tiers_called": called, "reason": reason, "status": status,
 		"latency_ms": end.Sub(start).Milliseconds(), "energy_wh_est": wh, "gco2e_est": grams,
@@ -226,10 +267,10 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request, task, forced str
 	var body map[string]any
 	err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&body)
 
-	if err != nil {
+	if err != nil || body == nil {
 		http.Error(w, "invalid JSON body", http.StatusBadRequest)
 
-		return http.StatusBadRequest, "", err.Error(), nil
+		return http.StatusBadRequest, "", "invalid JSON body", nil
 	}
 
 	tier, reason, err := g.router.route(r.Context(), task, forced)
@@ -248,18 +289,26 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request, task, forced str
 
 	streaming, _ := body["stream"].(bool)
 
-	if thr, ok := g.cascadeThreshold(task, tier, forced); ok && !streaming {
-		return g.cascade(w, r, body, reason, thr)
-	}
-
-	if g.policy != policyTaskRule && g.policy != "" && forced == "" && tier == "local" && !streaming {
+	thr, casc := g.cascadeThreshold(task, tier, forced)
+	if !casc && g.policy != policyTaskRule && g.policy != "" && forced == "" && tier == "local" && !streaming {
 		if thr, ok := g.thresholds[task]; ok && thr == nil {
 			// The threshold file says this task never reaches cloud-level accuracy locally.
 			tier, reason = "cloud", reason+"; cascade: no threshold for "+task+", cloud only"
 		}
 	}
 
-	body["model"] = g.models[tier]
+	if !streaming && forced == "" && g.adaptive != nil {
+		if (tier == "local" || casc) && g.adaptive.shouldSpill(r, task) {
+			tier, casc, reason = "cloud", false, reason+"; queue spillover"
+		}
+		if !casc && tier == "cloud" && g.adaptive.quota {
+			return g.finishCloud(w, r, body, reason, nil, nil)
+		}
+	}
+	if casc && !streaming {
+		return g.cascade(w, r, body, reason, thr)
+	}
+	body["model"] = g.modelFor(tier, task)
 
 	if tier == "cloud" {
 		// Groq rejects logprobs.
@@ -273,6 +322,9 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request, task, forced str
 	w.Header().Set("X-Route", string(tier))
 	w.Header().Set("X-Route-Reason", reason)
 	sw := &statusWriter{ResponseWriter: w, status: http.StatusOK}
+	if tier == "local" && g.adaptive != nil {
+		defer g.adaptive.track(task)()
+	}
 	g.tiers[tier].ServeHTTP(sw, r)
 
 	return sw.status, tier, reason, []strategy.BackendID{tier}
@@ -295,7 +347,13 @@ type bearer struct {
 
 func (b bearer) RoundTrip(r *http.Request) (*http.Response, error) {
 	r = r.Clone(r.Context())
-	r.Header.Set("Authorization", "Bearer "+b.key)
+	if b.key != "" {
+		r.Header.Set("Authorization", "Bearer "+b.key)
+		r.Header.Del("X-Request-ID")
+		r.Header.Del("X-Deadline-Ms")
+	} else {
+		r.Header.Del("Authorization")
+	}
 	r.Header.Set("User-Agent", "slm-gateway/0.1")
 
 	return b.base.RoundTrip(r)

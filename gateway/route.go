@@ -24,9 +24,10 @@ var defaultProfiles = map[strategy.BackendID]strategy.CarbonProfile{
 var localTasks = map[string]bool{"yesno": true, "extract": true}
 
 type router struct {
-	picker   strategy.Picker
-	profiles map[strategy.BackendID]strategy.CarbonProfile
-	ready    map[strategy.BackendID]func() bool
+	localTasks map[string]bool
+	picker     strategy.Picker
+	profiles   map[strategy.BackendID]strategy.CarbonProfile
+	ready      map[strategy.BackendID]func() bool
 }
 
 func newRouter(profiles map[strategy.BackendID]strategy.CarbonProfile, ready map[strategy.BackendID]func() bool) (*router, error) {
@@ -37,7 +38,7 @@ func newRouter(profiles map[strategy.BackendID]strategy.CarbonProfile, ready map
 		return nil, err
 	}
 
-	return &router{picker: picker, profiles: profiles, ready: ready}, nil
+	return &router{picker: picker, profiles: profiles, ready: ready, localTasks: localTasks}, nil
 }
 
 // route picks a tier: a forced tier as-is (no fallback), otherwise the
@@ -58,7 +59,7 @@ func (r *router) route(ctx context.Context, task, forced string) (strategy.Backe
 	allowed := []strategy.BackendID{"cloud"}
 	gate := "quality gate: " + task + " needs cloud"
 
-	if localTasks[task] {
+	if r.localTasks[task] {
 		allowed = []strategy.BackendID{"local", "cloud"}
 		gate = "quality gate: " + task + " ok locally"
 	}

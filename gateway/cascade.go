@@ -106,7 +106,11 @@ func meanLogprob(body []byte) (float64, bool) {
 
 // call sends the request body to one tier and buffers the whole response.
 func (g *gateway) call(r *http.Request, tier strategy.BackendID, body map[string]any) *httptest.ResponseRecorder {
-	body["model"] = g.models[tier]
+	task := r.Header.Get("X-Task-Type")
+	body["model"] = g.modelFor(tier, task)
+	if tier == "local" && g.adaptive != nil {
+		defer g.adaptive.track(task)()
+	}
 
 	if tier == "cloud" {
 		// Groq rejects logprobs.
@@ -157,10 +161,7 @@ func (g *gateway) cascade(w http.ResponseWriter, r *http.Request, body map[strin
 	}
 
 	reason := fmt.Sprintf("%s; cascade: escalated to cloud after %d ms local, %s", gate, localMs, why)
-	cloud := g.call(r, "cloud", cloudBody)
-	write(w, cloud, "cloud", reason)
-
-	return cloud.Code, "cloud", reason, []strategy.BackendID{"local", "cloud"}
+	return g.finishCloud(w, r, cloudBody, reason, local, []strategy.BackendID{"local"})
 }
 
 func write(w http.ResponseWriter, rec *httptest.ResponseRecorder, tier strategy.BackendID, reason string) {

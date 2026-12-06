@@ -1,0 +1,3 @@
+policy,submitted,on_time_correct,goodput_fraction,missed,http_429,other_failed,spillovers,cloud_attempts,p50_s,p95_s,max_dispatch_lag_s
+static-cascade,200,122,0.61,55,55,0,0,106,0.15999999999999998,0.8272,0.0017000000000138016
+queue-only,200,125,0.625,53,53,0,0,106,0.1634,0.9112,0.0011999999999972033

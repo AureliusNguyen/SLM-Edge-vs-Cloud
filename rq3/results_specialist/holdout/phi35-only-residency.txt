@@ -1,0 +1,5 @@
+NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+phi3.5:latest    61819fb370a3    3.8 GB    100% GPU     4096       llamacpp    4 minutes from now    
+
+NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+phi3.5:latest    61819fb370a3    3.8 GB    100% GPU     4096       llamacpp    4 minutes from now    

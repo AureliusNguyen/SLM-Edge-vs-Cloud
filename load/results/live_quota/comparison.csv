@@ -1,0 +1,5 @@
+mode,n,on_time_correct,deadline_miss,final_429,provider_429,cloud_attempts,local_fallbacks,on_time_correct_fallbacks,spillovers,p95_s,max_dispatch_lag_s
+static-cascade,200,122,55,55,55,106,0,0,0,0.8272,0.0017000000000138016
+queue-only,200,125,53,53,53,106,0,0,0,0.9112,0.0011999999999972033
+429-only,200,134,46,31,19,70,24,13,0,9.7286,0.0030999999999998806
+queue+429,200,141,39,36,16,66,28,25,8,5.415,0.0016000000000016001

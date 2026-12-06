@@ -1,0 +1,25 @@
+{
+  "models": {
+    "yesno": "phi3.5:latest",
+    "classify": "gemma2:2b",
+    "extract": "gemma2:2b",
+    "math": "phi3.5:latest"
+  },
+  "pair": [
+    "phi35",
+    "gemma2"
+  ],
+  "thresholds": {
+    "yesno": -0.2057,
+    "classify": -0.1343,
+    "extract": -0.213,
+    "math": -0.1081
+  },
+  "local_tasks": [
+    "classify",
+    "extract"
+  ],
+  "training_questions_per_task": 100,
+  "tolerance": 0.02,
+  "sample_seed": 5890
+}

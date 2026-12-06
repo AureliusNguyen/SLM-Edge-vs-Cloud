@@ -189,8 +189,9 @@ def decide(policy, task, ok_l, lp, thr, rule=None):
         return "cloud"
     if policy == "task-rule":
         return "local" if task in RULE_LOCAL else "cloud"
-    if policy in ("cascade", "rule+cascade"):
-        if policy == "rule+cascade" and task not in RULE_LOCAL:
+    if policy in ("cascade", "rule+cascade", "fit-rule+cascade"):
+        if (policy == "rule+cascade" and task not in RULE_LOCAL
+                or policy == "fit-rule+cascade" and task not in rule):
             return "cloud"
         if thr is None:
             return "cloud"  # threshold says never trust the SLM on this task
