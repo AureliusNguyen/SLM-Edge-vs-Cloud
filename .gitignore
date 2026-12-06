@@ -4,3 +4,17 @@ __pycache__/
 dataset_cache/
 rq3/eia_cache/
 load/traces/
+
+# local build and render artifacts
+tmp/
+.go-cache/
+
+# LaTeX build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz

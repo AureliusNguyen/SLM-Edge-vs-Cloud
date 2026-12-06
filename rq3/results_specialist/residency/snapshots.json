@@ -1,0 +1,877 @@
+{
+  "server_version": {
+    "version": "0.40.18"
+  },
+  "baseline": {
+    "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
+    "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 8",
+    "models": []
+  },
+  "num_ctx": 4096,
+  "num_predict": 128,
+  "keep_alive": "15m",
+  "snapshots": [
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 8",
+      "models": [
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:27:55.7019764-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "warmup",
+      "round": 0,
+      "requested_model": "phi3.5:latest"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 8",
+      "models": [
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:27:58.4822731-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:27:55.7019764-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "warmup",
+      "round": 0,
+      "requested_model": "gemma2:2b"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 8",
+      "models": [
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:04.6484665-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:27:58.4822731-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 1,
+      "requested_model": "phi3.5:latest"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:05.9143995-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:04.6484665-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 1,
+      "requested_model": "gemma2:2b"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:08.6510804-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:05.9143995-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 2,
+      "requested_model": "phi3.5:latest"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:09.5404292-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:08.6510804-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 2,
+      "requested_model": "gemma2:2b"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:13.0805263-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:09.5404292-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 3,
+      "requested_model": "phi3.5:latest"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:14.3634728-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:13.0805263-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 3,
+      "requested_model": "gemma2:2b"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:16.1152716-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:14.3634728-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 4,
+      "requested_model": "phi3.5:latest"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:16.1152716-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:16.8865103-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 4,
+      "requested_model": "gemma2:2b"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:22.0433487-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:16.8865103-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 5,
+      "requested_model": "phi3.5:latest"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:23.9736101-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:22.0433487-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 5,
+      "requested_model": "gemma2:2b"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:26.9952941-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:23.9736101-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 6,
+      "requested_model": "phi3.5:latest"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:27.8094601-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:26.9952941-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 6,
+      "requested_model": "gemma2:2b"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:32.1552779-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:27.8094601-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 7,
+      "requested_model": "phi3.5:latest"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:33.5724649-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:32.1552779-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 7,
+      "requested_model": "gemma2:2b"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:35.8198568-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:33.5724649-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 8,
+      "requested_model": "phi3.5:latest"
+    },
+    {
+      "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma2:2b        8ccf136fdd52    1.9 GB    100% CPU     4096       llamacpp    14 minutes from now    \nphi3.5:latest    61819fb370a3    3.9 GB    100% CPU     4096       llamacpp    14 minutes from now",
+      "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 15",
+      "models": [
+        {
+          "name": "gemma2:2b",
+          "model": "gemma2:2b",
+          "size": 1931235818,
+          "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma2",
+            "families": [
+              "gemma2"
+            ],
+            "parameter_size": "2.6B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:36.66525-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        },
+        {
+          "name": "phi3.5:latest",
+          "model": "phi3.5:latest",
+          "size": 3872181452,
+          "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "phi3",
+            "families": [
+              "phi3"
+            ],
+            "parameter_size": "3.8B",
+            "quantization_level": "Q4_0"
+          },
+          "expires_at": "2026-12-05T19:28:35.8198568-06:00",
+          "size_vram": 0,
+          "context_length": 4096,
+          "runner": "llamacpp"
+        }
+      ],
+      "phase": "alternate",
+      "round": 8,
+      "requested_model": "gemma2:2b"
+    }
+  ]
+}

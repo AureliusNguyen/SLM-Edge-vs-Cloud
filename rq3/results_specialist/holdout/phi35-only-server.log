@@ -1,0 +1,2 @@
+2026/12/06 11:53:44 gateway on 127.0.0.1:18082: local=http://127.0.0.1:11437 (phi3.5:latest), cloud=groq (openai/gpt-oss-120b), policy task-rule, cloud delay 0s
+2026/12/06 11:57:50 ollama: upstream returned HTTP 500

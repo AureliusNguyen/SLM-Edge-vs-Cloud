@@ -1,5 +1,7 @@
 # Results 
 
+See the [final report](../FINAL_REPORT.md) and the [live delay analysis](../rq3/results/delay/delay_summary.md) for the combined findings and follow-up measurements.
+
 `talk_notes_zh.md`: talk outline in Chinese (about 10 minutes, six parts) with a glossary. `FAQ.md`: questions and answers on the policies, tasks and carbon accounting.
 Figures, in talk order:
 

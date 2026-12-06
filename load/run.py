@@ -27,11 +27,15 @@ POLICIES = {"task-rule": None, "always-cloud": "cloud", "always-local": "local"}
 RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 
 
-def send(gateway, task, prompt, force, timeout):
+def send(gateway, task, prompt, force, timeout, request_id=None, deadline=None):
     """Returns (HTTP status or None, tier, reply, error)."""
     headers = {"Content-Type": "application/json", "X-Task-Type": task}
     if force:
         headers["X-Force-Tier"] = force
+    if request_id is not None:
+        headers["X-Request-ID"] = str(request_id)
+    if deadline is not None:
+        headers["X-Deadline-Ms"] = str(max(1, round(deadline * 1000)))
     body = {"model": "auto", "messages": rq1_eval.messages(task, prompt), "temperature": 0, "max_tokens": 4096}
     request = urllib.request.Request(gateway + "/v1/chat/completions", json.dumps(body).encode(), headers)
     try:
@@ -50,7 +54,8 @@ def run(trace, gateway, force=None, timeout=TIMEOUT, lead=1.0):
 
     def worker(i, request):
         dispatched = time.monotonic() - start
-        status, tier, reply, error = send(gateway, request["task"], request["prompt"], force, timeout)
+        status, tier, reply, error = send(gateway, request["task"], request["prompt"], force, timeout,
+                                          request["id"], request["deadline"])
         completed = time.monotonic() - start
         results[i] = (request, dispatched, completed, status, tier, reply, error)
 

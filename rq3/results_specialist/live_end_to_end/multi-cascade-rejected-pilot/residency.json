@@ -1,0 +1,94 @@
+{
+  "pre": {
+    "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \ngemma2:2b        8ccf136fdd52    1.9 GB    100% GPU     4096       llamacpp    29 minutes from now    \nphi3.5:latest    61819fb370a3    3.8 GB    100% GPU     4096       llamacpp    29 minutes from now",
+    "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 5913",
+    "models": [
+      {
+        "name": "gemma2:2b",
+        "model": "gemma2:2b",
+        "size": 1925510594,
+        "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma2",
+          "families": [
+            "gemma2"
+          ],
+          "parameter_size": "2.6B",
+          "quantization_level": "Q4_0"
+        },
+        "expires_at": "2026-12-05T21:55:32.2055548-06:00",
+        "size_vram": 1925510594,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      },
+      {
+        "name": "phi3.5:latest",
+        "model": "phi3.5:latest",
+        "size": 3810346925,
+        "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "phi3",
+          "families": [
+            "phi3"
+          ],
+          "parameter_size": "3.8B",
+          "quantization_level": "Q4_0"
+        },
+        "expires_at": "2026-12-05T21:55:30.6991245-06:00",
+        "size_vram": 3810346925,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "post": {
+    "ollama_ps": "NAME             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL               \nphi3.5:latest    61819fb370a3    3.8 GB    100% GPU     4096       llamacpp    29 minutes from now    \ngemma2:2b        8ccf136fdd52    1.9 GB    100% GPU     4096       llamacpp    29 minutes from now",
+    "nvidia_smi_name_total_used_mib": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188, 5919",
+    "models": [
+      {
+        "name": "phi3.5:latest",
+        "model": "phi3.5:latest",
+        "size": 3810346925,
+        "digest": "61819fb370a3c1a9be6694869331e5f85f867a079e9271d66cb223acb81d04ba",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "phi3",
+          "families": [
+            "phi3"
+          ],
+          "parameter_size": "3.8B",
+          "quantization_level": "Q4_0"
+        },
+        "expires_at": "2026-12-05T21:58:19.2420694-06:00",
+        "size_vram": 3810346925,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      },
+      {
+        "name": "gemma2:2b",
+        "model": "gemma2:2b",
+        "size": 1925510594,
+        "digest": "8ccf136fdd5298f3ffe2d69862750ea7fb56555fa4d5b18c04e3fa4d82ee09d7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma2",
+          "families": [
+            "gemma2"
+          ],
+          "parameter_size": "2.6B",
+          "quantization_level": "Q4_0"
+        },
+        "expires_at": "2026-12-05T21:58:17.7761528-06:00",
+        "size_vram": 1925510594,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+NAME         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+gemma2:2b    8ccf136fdd52    1.9 GB    100% GPU     4096       llamacpp    4 minutes from now    
+
+NAME         ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              
+gemma2:2b    8ccf136fdd52    1.9 GB    100% GPU     4096       llamacpp    4 minutes from now    

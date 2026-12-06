@@ -1,0 +1,1 @@
+2026/12/05 20:48:50 gateway on 127.0.0.1:18082: local=http://127.0.0.1:11437 (llama3.2:3b), cloud=groq (openai/gpt-oss-120b), policy rule+cascade, cloud delay 0s
