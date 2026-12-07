@@ -23,12 +23,13 @@ import rq1_eval
 GATEWAY = "http://localhost:8080"
 TIMEOUT = 600
 MAX_LAG = 0.05
+MAX_TOKENS = 4096
 POLICIES = {"task-rule": None, "always-cloud": "cloud", "always-local": "local"}
 RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 
 
 def send(gateway, task, prompt, force, timeout, request_id=None, deadline=None):
-    """Returns (HTTP status or None, tier, reply, error)."""
+    """Returns (HTTP status or None, tier, reply, error, cut_off)."""
     headers = {"Content-Type": "application/json", "X-Task-Type": task}
     if force:
         headers["X-Force-Tier"] = force
@@ -36,16 +37,17 @@ def send(gateway, task, prompt, force, timeout, request_id=None, deadline=None):
         headers["X-Request-ID"] = str(request_id)
     if deadline is not None:
         headers["X-Deadline-Ms"] = str(max(1, round(deadline * 1000)))
-    body = {"model": "auto", "messages": rq1_eval.messages(task, prompt), "temperature": 0, "max_tokens": 4096}
+    body = {"model": "auto", "messages": rq1_eval.messages(task, prompt), "temperature": 0, "max_tokens": MAX_TOKENS}
     request = urllib.request.Request(gateway + "/v1/chat/completions", json.dumps(body).encode(), headers)
     try:
         with urllib.request.urlopen(request, timeout=timeout) as r:
-            reply = json.load(r)["choices"][0]["message"]["content"] or ""
-            return r.status, r.headers.get("X-Route", ""), re.sub(r"<think>.*?</think>", "", reply, flags=re.S), ""
+            choice = json.load(r)["choices"][0]
+            reply = re.sub(r"<think>.*?</think>", "", choice["message"]["content"] or "", flags=re.S)
+            return r.status, r.headers.get("X-Route", ""), reply, "", choice.get("finish_reason") == "length"
     except urllib.error.HTTPError as e:
-        return e.code, e.headers.get("X-Route") or "", "", e.read().decode(errors="replace").strip()[:200]
+        return e.code, e.headers.get("X-Route") or "", "", e.read().decode(errors="replace").strip()[:200], False
     except (OSError, http.client.HTTPException, ValueError) as e:
-        return None, "", "", f"{type(e).__name__}: {e}"
+        return None, "", "", f"{type(e).__name__}: {e}", False
 
 
 def run(trace, gateway, force=None, timeout=TIMEOUT, lead=1.0):
@@ -54,10 +56,10 @@ def run(trace, gateway, force=None, timeout=TIMEOUT, lead=1.0):
 
     def worker(i, request):
         dispatched = time.monotonic() - start
-        status, tier, reply, error = send(gateway, request["task"], request["prompt"], force, timeout,
-                                          request["id"], request["deadline"])
+        status, tier, reply, error, cut_off = send(gateway, request["task"], request["prompt"], force, timeout,
+                                                   request["id"], request["deadline"])
         completed = time.monotonic() - start
-        results[i] = (request, dispatched, completed, status, tier, reply, error)
+        results[i] = (request, dispatched, completed, status, tier, reply, error, cut_off)
 
     threads = []
     for i, request in enumerate(trace["requests"]):
@@ -72,7 +74,7 @@ def run(trace, gateway, force=None, timeout=TIMEOUT, lead=1.0):
     return [row(trace, *result) for result in results]
 
 
-def row(trace, request, dispatched, completed, status, tier, reply, error):
+def row(trace, request, dispatched, completed, status, tier, reply, error, cut_off):
     latency = completed - request["at"]
     score, verdict = None, ""
     if status == 200:
@@ -84,13 +86,13 @@ def row(trace, request, dispatched, completed, status, tier, reply, error):
         "at": request["at"], "dispatched": round(dispatched, 4), "completed": round(completed, 4),
         "latency": round(latency, 4), "deadline": request["deadline"],
         "missed": int(status != 200 or latency > request["deadline"]),
-        "score": score, "verdict": verdict, "error": error,
+        "score": score, "verdict": verdict, "cut_off": int(cut_off), "error": error,
     }
 
 
 def warm_up(gateway, timeout):
     """Load the local model before the clock starts, so the first requests don't pay for it."""
-    status, _, _, error = send(gateway, "yesno", "Is the sky blue?", "local", timeout)
+    status, _, _, error, _ = send(gateway, "yesno", "Is the sky blue?", "local", timeout)
     if status != 200:
         print(f"warm-up failed ({status or error}), continuing", file=sys.stderr)
 
@@ -101,6 +103,7 @@ def summary(rows, policy):
     failed = sum(r["status"] != 200 for r in rows)
     lines = [
         f"{policy}: {len(rows)} requests, {sum(r['missed'] for r in rows)} missed deadlines, {failed} failed, "
+        f"{sum(r['cut_off'] for r in rows)} cut off at the token limit, "
         f"p50 {statistics.median(latencies):.2f} s, p95 {latencies[int(0.95 * (len(latencies) - 1))]:.2f} s, "
         f"max dispatch lag {lag * 1000:.0f} ms"
     ]

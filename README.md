@@ -63,13 +63,13 @@ Notes:
 
 ## Load test
 
-Sends requests through the gateway on a fixed schedule, without waiting for earlier answers, at 0.2, 0.5, 1 and 2 requests/s. With the gateway running:
+Sends requests through the gateway on a fixed schedule, without waiting for earlier answers, at 0.2, 0.5, 1 and 2 requests/s, three seeds each. With the gateway running:
 
 ```sh
 load/sweep.sh                  # task-rule, Poisson arrivals, uniform task mix
 load/sweep.sh always-cloud     # also always-local; then fixed|uniform|bursty, then uniform|zipf
 ```
 
-The plot is `load/results/miss_rate.png`. Deadlines: 2 s, 10 s for math. Groq's free tier (8k tokens/min, 1,000 requests/day) limits cloud-heavy runs; its 429s count as misses.
+The plot is `load/results/miss_rate.png`: mean over seeds, bars from lowest to highest seed. Deadlines: 2 s, 10 s for math. The gateway caps local answers at 512 tokens, so one runaway answer cannot hold the serial local model for 40+ s. Groq's free tier (8k tokens/min, 1,000 requests/day) limits cloud-heavy runs. Its 429s count as misses.
 
-Tests: `go test ./...` in `Load-Balancer/` and in `gateway/`, and `python3 load/test_run.py`.
+Tests: `go test ./...` in `Load-Balancer/` and in `gateway/`, plus `python3 load/test_run.py` and `python3 load/test_trace.py`.

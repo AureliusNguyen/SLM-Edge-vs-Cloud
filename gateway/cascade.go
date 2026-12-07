@@ -117,6 +117,7 @@ func (g *gateway) call(r *http.Request, tier strategy.BackendID, body map[string
 		delete(body, "logprobs")
 		delete(body, "top_logprobs")
 	} else {
+		body = withLocalTokenCap(body)
 		body["logprobs"] = true
 	}
 

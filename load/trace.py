@@ -1,11 +1,13 @@
-# Build seeded request traces for the load test, one per rate in RATES.
+# Build seeded request traces for the load test, one per rate and seed.
 #
 #   python3 load/trace.py                  # Poisson arrivals, uniform task mix
 #   python3 load/trace.py bursty           # busy and quiet periods
 #   python3 load/trace.py poisson zipf     # skewed task mix
 #   python3 load/trace.py fixed            # also: uniform
 #
-# Every rate replays the same questions in the same order; only the timing changes.
+# For one seed, every rate replays the same questions in the same order; only the timing
+# changes. Each seed is an independent repeat with its own questions and arrival times.
+# poisson is a Poisson process: exponential gaps between requests, Poisson counts per window.
 # Questions are the rows right after each RQ1 sample, so none were used to fit thresholds.
 import collections
 import json
@@ -18,7 +20,7 @@ import rq1_eval
 
 RATES = (0.2, 0.5, 1, 2)
 REQUESTS = 200
-SEED = 1
+SEEDS = (1, 2, 3)
 DEADLINES = {"yesno": 2, "classify": 2, "extract": 2, "math": 10}
 ZIPF_S = 1.0
 BURST_PERIOD = 30
@@ -68,8 +70,8 @@ def task_weights(mix):
     return [1 / rank**ZIPF_S for rank in range(1, len(rq1_eval.TASKS) + 1)]
 
 
-def build_requests(mix):
-    rng = random.Random(SEED)
+def build_requests(mix, seed):
+    rng = random.Random(seed)
     sequence = rng.choices(rq1_eval.TASKS, task_weights(mix), k=REQUESTS)
     pools = {}
     for task, count in collections.Counter(sequence).items():
@@ -82,13 +84,13 @@ def build_requests(mix):
     return built
 
 
-def arrival_times(arrivals, rate):
+def arrival_times(arrivals, rate, seed):
     """Seconds after the start of the run at which each request is due.
 
     bursty alternates busy and quiet periods at BUSY and QUIET times the mean rate,
     drawn by thinning a Poisson process at the busy rate.
     """
-    rng = random.Random(SEED)
+    rng = random.Random(seed)
     times, t = [], 0.0
     while len(times) < REQUESTS:
         if arrivals == "fixed":
@@ -109,16 +111,21 @@ def arrival_times(arrivals, rate):
 def main(arrivals="poisson", mix="uniform"):
     if arrivals not in ARRIVALS or mix not in MIXES:
         raise SystemExit(f"arrivals is one of {', '.join(ARRIVALS)}; mix is one of {', '.join(MIXES)}")
-    requests = build_requests(mix)
     os.makedirs(OUT, exist_ok=True)
-    for rate in RATES:
-        for request, at in zip(requests, arrival_times(arrivals, rate)):
-            request["at"] = at
-        trace = {"arrivals": arrivals, "rate": rate, "mix": mix, "seed": SEED, "requests": requests}
-        path = os.path.join(OUT, f"{arrivals}-{mix}-r{rate:g}-s{SEED}.json")
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(trace, f)
-        print(f"{path}: {REQUESTS} requests over {requests[-1]['at']:.0f} s")
+    for seed in SEEDS:
+        requests = build_requests(mix, seed)
+        for rate in RATES:
+            write_trace(arrivals, mix, rate, seed, requests)
+
+
+def write_trace(arrivals, mix, rate, seed, requests):
+    for request, at in zip(requests, arrival_times(arrivals, rate, seed)):
+        request["at"] = at
+    trace = {"arrivals": arrivals, "rate": rate, "mix": mix, "seed": seed, "requests": requests}
+    path = os.path.join(OUT, f"{arrivals}-{mix}-r{rate:g}-s{seed}.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(trace, f)
+    print(f"{path}: {REQUESTS} requests over {requests[-1]['at']:.0f} s")
 
 
 if __name__ == "__main__":

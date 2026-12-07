@@ -314,6 +314,8 @@ func (g *gateway) serve(w http.ResponseWriter, r *http.Request, task, forced str
 		// Groq rejects logprobs.
 		delete(body, "logprobs")
 		delete(body, "top_logprobs")
+	} else {
+		body = withLocalTokenCap(body)
 	}
 
 	payload, _ := json.Marshal(body)
