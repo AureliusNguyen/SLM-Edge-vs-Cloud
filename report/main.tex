@@ -1,0 +1,357 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../result/}{../load/results/}{../rq3/results/}}
+
+\title{Small Language Models at the Edge or in the Cloud?\\Quality, Latency, and Carbon-Aware Routing}
+\author{\IEEEauthorblockN{Leo Nguyen, Shuyuan Yang, Faishal Zharfan}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}}
+\textit{University of Minnesota}\\
+Minneapolis, USA \\
+{\{nguy5272, yang9944, zharf001\}@umn.edu}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Small language models can now run on ordinary laptops, so a request to a language model can
+be answered on the user's own device or sent to a large model in the cloud. Neither choice is
+best for every request. Answering locally avoids the network and the data center, but small
+models are less accurate on hard tasks and slow down when many requests arrive at once.
+Answering in the cloud is more accurate, but it adds network delay and rate limits, and its
+energy use cannot be measured by the user. We study how to make this choice for each request.
+We built a gateway that routes every request between small models on a laptop GPU and a large
+cloud model, based on the kind of task, the local model's confidence in its own answer, and
+the current load on both sides. We measure answer quality, response time, device energy, and
+carbon on four common tasks, across different device setups, networks, and request rates. We
+find that two small models, each used for the tasks it does best, with only low-confidence
+answers sent to the cloud, keep most requests on the device at close to cloud accuracy. We also
+find that whether answering locally saves carbon depends on how the cloud's energy is
+estimated, because published estimates differ by more than a hundred times. Under heavy load,
+the main failures are long local answers that hold up every request behind them and cloud
+rate limits.
+\end{abstract}
+
+\section{Introduction}
+Answering a question on a local GPU avoids the network and the data center. But small models
+are weaker at multi-step reasoning, they are slow without a GPU, and a laptop answers one
+request at a time. Sending everything to a large cloud model adds network delay and rate
+limits, and its energy use cannot be measured from the client. The better choice depends on
+the task, the hardware, the load, and how carbon is counted. We ask three questions:
+
+\begin{description}
+  \item[RQ1] On which tasks do small local models (1.7 to 3.8 billion parameters) match a
+    120-billion-parameter cloud model, and can the local model tell when its own answer is
+    likely wrong?
+  \item[RQ2] How do the device setup and the network change response time and device energy?
+  \item[RQ3] Which routing rules keep answers accurate while using the cloud less, missing
+    fewer deadlines, and emitting less carbon?
+\end{description}
+
+\section{Related Work}
+MAUI~\cite{cuervo2010maui} moved parts of phone apps to a server to save battery. With language
+models, the two sides also differ in how good the answers are. FrugalGPT~\cite{chen2023frugalgpt}
+tries cheaper models first and moves to a stronger model when needed, to save money. Hybrid
+LLM~\cite{ding2024hybrid} predicts when a question needs the stronger model, and
+RouteLLM~\cite{ong2024routellm} learns this from human preference data. GAR~\cite{dasgupta2026gar}
+routes requests under limits on carbon and accuracy, using energy per token times the carbon
+intensity of the power grid. Published estimates of the energy of one cloud request differ by
+more than ten times between studies~\cite{elsworth2025google,jegham2025hungry,luccioni2025gptoss}.
+EcoLogits~\cite{rince2025ecologits} is an open-source tool that estimates this energy from the
+model's size and the length of its answer. We measure the laptop directly and compare several
+cloud estimates instead of picking one.
+
+\section{System}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{02_system_flow.png}
+  \caption{How a request flows through the gateway. The dashed arrow shows a request sent to
+    the cloud after the local answer was not confident enough.}
+  \label{fig:flow}
+\end{figure*}
+
+The gateway (Fig.~\ref{fig:flow}) accepts requests in the same format as the OpenAI API, so
+any standard client can use it. The client tells the gateway which kind of task each request
+is. We compare these routing policies:
+\begin{itemize}
+  \item \textbf{always-local} and \textbf{always-cloud} send every request to one side. The
+    \textbf{oracle} answers locally only when the local answer is right. No real router can do
+    this. It shows the best possible result.
+  \item \textbf{task-rule} answers yes/no and extraction questions locally and sends
+    classification and math to the cloud. \textbf{fit-rule} chooses the two local tasks from
+    training data instead of fixing them.
+  \item \textbf{cascade} answers locally first. The gateway averages the log probability the
+    model assigned to each token it generated. If that score is below a cutoff for the task, the
+    question goes to the cloud, so that request pays for both answers.
+    \textbf{rule+cascade} applies this check only to the tasks the rule keeps local.
+  \item \textbf{Multi} versions of these policies use two small models, each for the tasks it
+    does best. Both models stay loaded on the GPU at the same time.
+  \item Two signals react to load. \textbf{Queue spill} sends a request to the cloud when the
+    laptop's waiting line is too long to answer before the deadline. \textbf{Rate-limit
+    fallback} answers locally while the cloud is rejecting requests.
+\end{itemize}
+When a policy allows both sides, the gateway picks the one with the lower estimated carbon.
+The gateway also limits local answers to 512 tokens, so one very long answer cannot hold up the
+laptop for long. Cloud answers keep the full limit, because GPT-OSS uses part of it for hidden
+reasoning before it answers.
+
+\section{Method}
+\paragraph{Questions and scoring}
+We use 100 questions each from BoolQ~\cite{clark2019boolq} (yes/no), AG
+News~\cite{zhang2015agnews} (topic classification), SQuAD~\cite{rajpurkar2016squad} (finding an
+answer in a passage), and GSM8K~\cite{cobbe2021gsm8k} (math word problems). Models answer
+with the temperature set to zero. Answers in the wrong format count as wrong. For extraction,
+a second language model judges whether the answer is right, because answers often reword the
+reference. Two judges from different model families agreed on 98--99\% of answers. Live runs
+score extraction by word overlap instead.
+
+\paragraph{Avoiding overfitting}
+Every rule, confidence cutoff, and model pair is chosen on one half of the questions and scored
+on the other half. We repeat this 50 times with different splits and report the average.
+Confidence intervals use a standard correction for repeated splits~\cite{bouckaert2004replicability}.
+We then drew 200 new questions, collected both a local and a cloud answer for each, and
+replayed the frozen policies on them. Their confidence intervals come from a bootstrap that
+resamples questions within each task.
+
+\paragraph{Hardware and energy}
+The laptop has an Intel i9-14900HX and an RTX 4060 GPU with 8\,GB of memory. It runs 4-bit
+models in Ollama in four setups: on the GPU, on the CPU only, in Docker, and in Docker limited
+to two CPU cores. Cloud requests go over home Wi-Fi (12\,ms round trip) and a phone hotspot
+(25\,ms). We read CPU and GPU power $P(t)$ five times per second and count only the power
+above the laptop's idle level $P_\mathrm{idle}$. The energy of a request that runs from time
+$t_0$ to $t_1$, in watt-hours, is
+\begin{equation}
+  E_\mathrm{local} = \frac{1}{3600} \int_{t_0}^{t_1} \bigl( P(t) - P_\mathrm{idle} \bigr)\,dt .
+  \label{eq:energy}
+\end{equation}
+
+\paragraph{Carbon}
+The carbon of one request, in grams of CO\textsubscript{2}-equivalent, is
+\begin{equation}
+  C = \frac{E_\mathrm{local} \, I_\mathrm{local} + E_\mathrm{cloud} \, I_\mathrm{cloud}}{1000} ,
+  \label{eq:carbon}
+\end{equation}
+where $E$ is energy in watt-hours and $I$ is the grid's carbon intensity in grams of
+CO\textsubscript{2}-equivalent per kilowatt-hour. $E_\mathrm{local}$ comes from
+Eq.~\eqref{eq:energy}. We use
+$I_\mathrm{local} = 420$ for the Minnesota region and $I_\mathrm{cloud} = 350$ for the U.S.
+average, since Groq does not say where it runs~\cite{epa2023egrid}. A second analysis uses the
+real hourly grid mix of the Midwest grid (MISO) in 2024~\cite{eia930}. The cloud's energy per
+request cannot be measured from outside, so we compare three published estimates:
+\begin{itemize}
+  \item \textbf{Per request}: 0.24\,Wh for every request, Google's reported median for a
+    Gemini text prompt~\cite{elsworth2025google}.
+  \item \textbf{EcoLogits}~\cite{rince2025ecologits}: estimated from the model size (117
+    billion parameters, 5.1 billion used per token) and our measured answer lengths and times,
+    on the tool's reference server including data-center overhead. This gives 0.016 to
+    0.063\,Wh per request.
+  \item \textbf{Per token}: 83.1\,Wh per 1,000 answer tokens, from a benchmark that ran
+    GPT-OSS-120B on eight A100 GPUs with one request at a time~\cite{luccioni2025gptoss}. This
+    gives 6.5 to 26\,Wh per request.
+\end{itemize}
+
+\paragraph{Load}
+A load generator sends each request at its scheduled time without waiting for earlier answers,
+like real users would. If the system falls behind, this shows up as missed deadlines instead of
+a slower test. The deadline is 2 seconds (10 for math), counted from the scheduled time. The gaps
+between requests are random with an exponential distribution, which makes the number of
+requests per second follow a Poisson distribution. We checked this on 20,000 generated requests
+at one per second: the count per second had mean 0.997 and variance 1.004, as expected.
+
+\section{Results}
+
+\subsection{RQ1: Answer quality}
+The cloud model is best on every task (Table~\ref{tab:rq1}). The small models are good at
+different things: Phi-3.5 at math and yes/no, Gemma 2 at classification and extraction. The
+model's own confidence is a good warning sign on some tasks but not others. For Llama it
+separates right from wrong answers well on math (0.83 on a scale where 0.5 is a coin flip and
+1.0 is perfect) but not on extraction (0.54). So each task needs its own confidence cutoff.
+Letting Qwen3 reason step by step before answering raised its math score from 0.22 to 0.65 but
+made the typical answer 11 times slower, so we route with models that answer directly.
+
+\begin{table}[t]
+  \centering
+  \caption{Accuracy on 400 questions (100 per task).}
+  \label{tab:rq1}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    Task & Llama & Qwen & Phi & Gemma & Cloud \\
+    \midrule
+    Yes/no & 0.78 & 0.78 & 0.86 & 0.81 & 0.94 \\
+    Classify & 0.55 & 0.36 & 0.47 & 0.69 & 0.75 \\
+    Extract & 0.93 & 0.95 & 0.93 & 0.97 & 1.00 \\
+    Math & 0.73 & 0.22 & 0.86 & 0.57 & 0.97 \\
+    \midrule
+    Mean & 0.748 & 0.578 & 0.780 & 0.760 & 0.915 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{RQ2: Device and network}
+On the GPU, short answers come back faster from the laptop than from the cloud. Llama answers
+a yes/no question in 0.10\,s using 0.0008\,Wh, while the cloud takes 0.42\,s. Long math answers
+are faster in the cloud (0.78\,s versus 1.4\,s locally). Without the GPU, averaged over the four
+tasks, the laptop is slower than the cloud: 1.8 to 3.0\,s on the CPU, against 0.50\,s for the
+cloud. Docker limited to two CPU
+cores draws less power, but it runs 1.6 to 4 times longer, so it uses up to twice the energy
+per request (0.197\,Wh for a Llama math answer). A phone hotspot adds 0.2 to 0.3\,s to every
+cloud request.
+
+\subsection{RQ3: Routing}
+Table~\ref{tab:rq3} shows accuracy on the held-out halves and the share of requests answered
+locally. The task rule keeps half the requests local, is the fastest policy on the GPU (0.36\,s
+on average for Llama), and loses 3.8 to 5.7 points. The cascades win back most of that loss,
+but every request they send to the cloud waits for two answers. The oracle keeps 75 to 78\% of
+requests local at cloud accuracy. So the weak point is the confidence check, not the small
+model itself.
+
+\begin{table}[t]
+  \centering
+  \caption{Accuracy / share answered locally, on the held-out halves (GPU, Wi-Fi).}
+  \label{tab:rq3}
+  \begin{tabular}{lrrr}
+    \toprule
+    Policy & Llama & Phi & Gemma \\
+    \midrule
+    always-local & 0.748 / 100\% & 0.780 / 100\% & 0.760 / 100\% \\
+    always-cloud & 0.915 / 0\% & 0.915 / 0\% & 0.915 / 0\% \\
+    task-rule & 0.858 / 50\% & 0.877 / 50\% & 0.875 / 50\% \\
+    cascade & 0.878 / 48\% & 0.875 / 53\% & 0.885 / 56\% \\
+    rule+cascade & 0.895 / 27\% & 0.894 / 32\% & 0.899 / 30\% \\
+    oracle & 0.917 / 75\% & 0.927 / 78\% & 0.927 / 76\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Two small models together}
+In all 100 training halves, the best pair was Phi-3.5 and Gemma 2. Phi took math in all 100
+and yes/no in 93. Gemma took classification in all 100 and extraction in 89. Both models fit on
+the GPU at once (5,917 of 8,188\,MiB), and switching between them took a median of 5.75\,ms. With no cloud
+calls at all, the pair scored 84.05\%, compared with 76.68\% for the best single small model chosen on the
+same training halves (7.37 points higher, with a 95\% confidence interval of 2.41 to 12.33). With the confidence check, the
+pair scored 87.96\% and used the cloud for 24.88\% of requests. The best single-model cascade
+scored 88.18\% and used the cloud for 54.67\%. Neither difference is statistically significant.
+
+\paragraph{New questions}
+On the 200 new questions, the replay of the frozen two-model cascade kept the local answer for
+74\% and selected the cloud answer for 52. It scored 85.16\%, compared with 87.13\% for always-cloud and 79.78\% for the pair
+without the cloud. The gap to the cloud is 1.96 points on average, and the confidence interval
+runs from 5.79 points worse to 1.81 points better, so we cannot claim it is as good as the
+cloud. In a separate live run on 100 more questions through the real gateway, the cascade made
+25 real cloud calls and scored 83.26\%, against 78.26\% for the pair alone.
+
+\subsection{Carbon under three cloud estimates}
+Table~\ref{tab:carbon} and Fig.~\ref{fig:carbon} use the same routing decisions for every
+estimate. Only the cloud's energy per request changes.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{carbon_methods.png}
+  \caption{Accuracy against carbon per request under the three cloud-energy estimates (GPU,
+    Wi-Fi). The policies and their accuracy are the same in every panel. Only the carbon of a
+    cloud request changes, and with it the order of the policies.}
+  \label{fig:carbon}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{Grams of CO\textsubscript{2}e per request from running the models (GPU, Wi-Fi).}
+  \label{tab:carbon}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Policy & Acc. & Per request & EcoLogits & Per token \\
+    \midrule
+    always-local (Llama) & 0.748 & 0.0058 & 0.0058 & 0.006 \\
+    always-cloud & 0.915 & 0.0846 & 0.0111 & 4.26 \\
+    task-rule (Llama) & 0.858 & 0.0425 & 0.0074 & 2.85 \\
+    cascade (Llama) & 0.878 & 0.0494 & 0.0115 & 2.22 \\
+    rule+cascade (Llama) & 0.895 & 0.0620 & 0.0092 & 3.50 \\
+    Multi, local only & 0.841 & 0.0078 & 0.0078 & 0.008 \\
+    Multi, cascade & 0.880 & 0.0289 & 0.0112 & 1.31 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{The estimate decides how much the laptop saves.} Always-cloud emits 14.5 times
+    the carbon of local-only Llama with the per-request estimate, 1.9 times with EcoLogits, and
+    730 times with the per-token estimate. The per-token number stretches a benchmark of one
+    request at a time on eight A100 GPUs, so it is likely an overestimate.
+  \item \textbf{The estimate also changes which policy is cleaner.} The two-model cascade emits
+    less than the task rule with the per-request and per-token estimates, because it keeps long
+    math answers on the laptop. With EcoLogits it emits more, because a request sent to the
+    cloud also paid for the local answer it threw away. With EcoLogits, the two-model cascade
+    and always-cloud are almost the same (0.0112 and 0.0111\,g).
+  \item \textbf{Local is not always cleaner.} With the fixed grid values and the per-request or
+    per-token estimate, the laptop was cleaner for every model, setup, and task we checked.
+    With EcoLogits, the cloud was cleaner for Phi's math and classification answers on the GPU,
+    and for many tasks on the CPU and Docker setups. The grid matters too: with the per-request
+    estimate, a Llama math answer in two-core Docker is cleaner in the cloud whenever the grid
+    is above 429\,g/kWh, which was true in 60\% of hours in 2024. A router that only looked at
+    carbon could send weak answers to the laptop, so the quality check must come first.
+  \item \textbf{Hourly grid changes and hardware matter less.} With the per-request estimate,
+    using the real hourly grid (mean 445\,g/kWh, between 353 and 528 in 80\% of hours) changes the
+    mixed policies by at most 1\%. Counting the carbon of building the laptop and the servers
+    adds about 42\% to always-local and 9\% to always-cloud. Sending the data over the network
+    adds less than 1\% to a cloud request.
+\end{itemize}
+
+\subsection{Load and adaptive routing}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{miss_rate.png}
+  \caption{Share of requests that missed their deadline as requests arrive faster, one run per
+    rate. The always-local point at 0.5 requests per second follows one 44-second math answer.}
+  \label{fig:load}
+\end{figure}
+
+Fig.~\ref{fig:load} shows two ways the system fails under load. At 2 requests per second,
+always-local missed 76\% of deadlines, with the slowest 5\% of requests waiting over 46\,s.
+The task rule missed 29\%, all because the cloud rejected requests over its free-tier rate
+limit. None of its local requests missed. The always-local curve dips at 1 request per second
+because the 0.5 point is unusually high. There, one math answer took 44.27\,s. Its answer never
+reached a final line, which fits hitting the 4,096-token limit. While the laptop was busy with
+it, requests piled up: 41 of the 44 misses in that run came in a row. The same question took
+about 2\,s in the runs at 0.2 and 1 request per second, so even with the temperature at zero its
+run time was not repeatable. With one run per rate, a single event like this can decide a point. We
+have since added a 512-token limit on local answers in the gateway (about three times a typical
+math answer) and a version of the test that repeats each rate with three seeds, but we did not
+rerun the test with them.
+
+We also tested the two load signals with simulated servers, where one slow local answer and the
+rate-limit periods were the same in every run. Rate-limit fallback raised on-time correct
+answers from 123 to 132 of 200 at 0.2 requests per second. Using both signals cut missed
+deadlines at 2 requests per second from 16.5\% to 10.5\%. In live runs against Groq at
+2 requests per second, queue spill on its own never triggered. With both signals, the gateway
+answered 22 and 18 rate-limited requests locally in two pairs of runs, but its on-time correct
+answers changed by +5.5 and $-1.0$ points compared with the plain cascade. The cloud also
+rejected different numbers of requests in each run, so these live runs cannot separate the
+effect of the signals from changes at the provider.
+
+\section{Limitations}
+All measurements come from one laptop, four public datasets with equal weight, and prompts up
+to 4,096 tokens. The cloud's energy, its power grid, and the carbon of building the hardware
+are estimates. EcoLogits assumes NVIDIA H100 servers, while Groq uses its own chips. We measure
+the laptop one request at a time above idle, while EcoLogits spreads a server's energy over
+many requests at once, so the two sides are not measured the same way. The load test ran once per
+rate, and live load results depend on the cloud's free-tier limits, which changed between runs.
+
+\section{Conclusion}
+A router should check answer quality first and only then consider speed and carbon. Two small
+models on one laptop, each used for the tasks it does best, with a confidence check, kept the
+local answer for 74\% of the new questions and scored 1.96 points below the cloud on average. Whether
+this saves carbon depends on how the cloud's energy is estimated, and published estimates
+differ by more than a hundred times. Studies of edge and cloud routing should therefore report
+carbon under several estimates, not one. Under load, queue spill alone never triggered on the
+live trace. With both queue spill and rate-limit fallback enabled, the share of on-time correct
+answers rose by 5.5 points in one comparison and fell by 1.0 point in the other.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

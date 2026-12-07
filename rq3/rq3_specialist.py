@@ -57,13 +57,13 @@ def fit(local, cloud, train):
     return thresholds
 
 
-def evaluate():
+def evaluate(prices=None):
     answers = aligned_answers()
     cloud = answers["cloud"]
     local_cost = {model: sim.load_local_cost(model, "gpu") for model in CANDIDATES}
     cloud_cost = sim.load_cloud_cost("wifi")
-    prices = sim.Prices(SimpleNamespace(ci_edge=420, ci_dc=350, cloud_wh=.24,
-                                        cloud_wh_per_1k_tokens=83.1, price_in=.15, price_out=.6))
+    prices = prices or sim.Prices(SimpleNamespace(ci_edge=420, ci_dc=350, cloud_wh=.24,
+                                                  cloud_wh_per_1k_tokens=83.1, price_in=.15, price_out=.6))
     scores, assignments = [], []
     for rep in range(50):
         splits = {t: sim.folds(len(cloud[t]), seed=1000 * rep + k) for k, t in enumerate(sim.TASKS)}

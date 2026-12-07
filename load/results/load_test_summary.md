@@ -13,5 +13,5 @@ Quality (task-rule vs always-local): classify 0.83 vs 0.64, math 1.00 vs 0.72-0.
 
 Notes:
 - Every task-rule miss is a Groq HTTP 429 (free-tier rate limit, 8k tokens/min) on classify or math. The local half of task-rule (yesno + extract, about 1 req/s at the top rate) never missed a deadline at any rate.
-- always-local is not monotonic at 0.5 req/s. The 44 misses are one contiguous block (requests 101-145, t = 206-320 s): a single math request generated for 44 s and Ollama serves one request at a time, so everything behind it queued. At 2 req/s the queue never drains (p95 46 s).
+- always-local is not monotonic at 0.5 req/s, where it missed 44 deadlines. A 44.27-second math request began a run of 41 consecutive misses (IDs 101-141). The other misses were IDs 150, 151, and 174. Ollama serves one request at a time, so the requests behind the long one queued. At 2 req/s the queue never drains (p95 46 s).
 - always-cloud was not run: at 1-2 req/s it would exceed Groq's free-tier limits, which the task-rule rows already show.

@@ -313,7 +313,7 @@ We validated this effect through the live Go gateway (`-cloud-delay 300ms`, Llam
 
 Single-request benchmarks hide two runtime failure modes that emerge under concurrent open-loop Poisson arrivals (`load/results/load_test_summary.md`, 200 requests per rate, Figure 11):
 
-1. **Local Serial Head-of-Line Blocking:** Under `always-local` (Llama GPU), deadline misses jump non-monotonically to **22%** at 0.5 req/s (where a single 44 s `math` generation stalled 44 subsequent requests in Ollama's serial queue) and reach **76%** at 2 req/s (p95 latency **46.1 s**).
+1. **Local Serial Head-of-Line Blocking:** Under `always-local` (Llama GPU), deadline misses jump non-monotonically to **22%** at 0.5 req/s (44 misses: a 44.27-second math request began a run of 41 consecutive misses, IDs 101-141, and the other misses were IDs 150, 151, and 174) and reach **76%** at 2 req/s (p95 latency **46.1 s**).
 2. **Cloud Rate Limiting:** Offloading half the traffic via `task-rule` eliminates local queueing (0% local misses across all rates) and cuts 2 req/s misses to **29%**, but every remaining miss is an upstream Groq **HTTP 429** error (`always-cloud` was omitted because free-tier quotas saturate above 1 req/s).
 
 | Arrival Rate (req/s) | `always-local` Deadline Misses | `always-local` p50 / p95 (s) | `task-rule` Deadline Misses | `task-rule` p50 / p95 (s) |
