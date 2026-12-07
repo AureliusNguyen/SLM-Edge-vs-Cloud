@@ -59,7 +59,7 @@ LLM~\cite{ding2024hybrid} predicts when a question needs the stronger model, and
 RouteLLM~\cite{ong2024routellm} learns this from human preference data. GAR~\cite{dasgupta2026gar}
 routes requests under limits on carbon and accuracy, using energy per token times the carbon
 intensity of the power grid. Published estimates of the energy of one cloud request differ by
-more than ten times between studies~\cite{elsworth2025google,jegham2025hungry,luccioni2025gptoss}.
+more than a hundred times between studies~\cite{elsworth2025google,jegham2025hungry,luccioni2025gptoss}.
 EcoLogits~\cite{rince2025ecologits} is an open-source tool that estimates this energy from the
 model's size and the length of its answer. We measure the laptop directly and compare several
 cloud estimates instead of picking one.
@@ -230,7 +230,8 @@ model itself.
 \paragraph{Two small models together}
 In all 100 training halves, the best pair was Phi-3.5 and Gemma 2. Phi took math in all 100
 and yes/no in 93. Gemma took classification in all 100 and extraction in 89. Both models fit on
-the GPU at once (5,917 of 8,188\,MiB), and switching between them took a median of 5.75\,ms. With no cloud
+the GPU at once (5,917 of 8,188\,MiB). Once both were loaded, alternating between them added a median
+of 5.75\,ms of model-load time per request, against 1.8 to 2.6\,s for each first load. With no cloud
 calls at all, the pair scored 84.05\%, compared with 76.68\% for the best single small model chosen on the
 same training halves (7.37 points higher, with a 95\% confidence interval of 2.41 to 12.33). With the confidence check, the
 pair scored 87.96\% and used the cloud for 24.88\% of requests. The best single-model cascade
@@ -304,24 +305,30 @@ estimate. Only the cloud's energy per request changes.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{miss_rate.png}
-  \caption{Share of requests that missed their deadline as requests arrive faster, one run per
-    rate. The always-local point at 0.5 requests per second follows one 44-second math answer.}
+  \includegraphics[width=\columnwidth]{always_local_cap512.png}
+  \caption{Deadline misses (left) and 95th-percentile latency (right) as requests arrive faster,
+    one run per rate. Always-local is shown before and after the 512-token cap on local answers.
+    The task rule was not rerun, because its local answers are short and the cap does not affect
+    them.}
   \label{fig:load}
 \end{figure}
 
-Fig.~\ref{fig:load} shows two ways the system fails under load. At 2 requests per second,
-always-local missed 76\% of deadlines, with the slowest 5\% of requests waiting over 46\,s.
-The task rule missed 29\%, all because the cloud rejected requests over its free-tier rate
-limit. None of its local requests missed. The always-local curve dips at 1 request per second
-because the 0.5 point is unusually high. There, one math answer took 44.27\,s. Its answer never
-reached a final line, which fits hitting the 4,096-token limit. While the laptop was busy with
-it, requests piled up: 41 of the 44 misses in that run came in a row. The same question took
-about 2\,s in the runs at 0.2 and 1 request per second, so even with the temperature at zero its
-run time was not repeatable. With one run per rate, a single event like this can decide a point. We
-have since added a 512-token limit on local answers in the gateway (about three times a typical
-math answer) and a version of the test that repeats each rate with three seeds, but we did not
-rerun the test with them.
+Fig.~\ref{fig:load} shows two ways the system fails under load. In the first run, at 2 requests
+per second, always-local missed 76\% of deadlines, with the slowest 5\% of requests waiting over
+46\,s. The task rule missed 29\%, all because the cloud rejected requests over its free-tier rate
+limit. None of its local requests missed. The first always-local run also had a spike at
+0.5 requests per second: one math answer ran for 44.27\,s without reaching a final line, and
+41 of the run's 44 misses came in a row behind it. The same question took about 2\,s at the other
+rates, so even at temperature zero its run time was not repeatable.
+
+We then limited local answers to 512 tokens in the gateway, about three times a typical math
+answer, and reran always-local on the same traces. The limit cut off only 2 of the 800 answers,
+and the mean score moved from 0.715 to 0.710. At 0.5 requests per second, misses fell from 22\%
+to 2.5\% and the 95th-percentile latency from 31.8 to 2.5\,s, so the spike came from that one
+long answer. At 2 requests per second, misses fell only from 76\% to 67\%, while the
+95th-percentile latency fell from 46.1 to 7.4\,s. Above about one request per second, the laptop
+answers too slowly for the arrival rate, and the queue grows whether or not any single answer is
+long. Each rate still ran once, with one seed.
 
 We also tested the two load signals with simulated servers, where one slow local answer and the
 rate-limit periods were the same in every run. Rate-limit fallback raised on-time correct
@@ -331,7 +338,14 @@ deadlines at 2 requests per second from 16.5\% to 10.5\%. In live runs against G
 answered 22 and 18 rate-limited requests locally in two pairs of runs, but its on-time correct
 answers changed by +5.5 and $-1.0$ points compared with the plain cascade. The cloud also
 rejected different numbers of requests in each run, so these live runs cannot separate the
-effect of the signals from changes at the provider.
+effect of the signals from changes at the provider. The gateway logs show where the combined
+mode loses requests. Each rate-limited math request that fell back to the laptop added 2\,s to the
+gateway's estimate of waiting local work. While the cloud was cooling down, yes/no requests, with
+their 2\,s deadline, then no longer fit locally, and the gateway returned the rate-limit error
+without trying either side (27 and 32 requests in the two runs). The same backlog estimate also
+spilled 13 and 20 local requests to the cloud, where 9 and 12 of them were rejected. Estimating
+the backlog from actual remaining work, and not spilling while the cloud is cooling down, would
+avoid both losses.
 
 \section{Limitations}
 All measurements come from one laptop, four public datasets with equal weight, and prompts up
@@ -347,7 +361,9 @@ models on one laptop, each used for the tasks it does best, with a confidence ch
 local answer for 74\% of the new questions and scored 1.96 points below the cloud on average. Whether
 this saves carbon depends on how the cloud's energy is estimated, and published estimates
 differ by more than a hundred times. Studies of edge and cloud routing should therefore report
-carbon under several estimates, not one. Under load, queue spill alone never triggered on the
+carbon under several estimates, not one. Under load, capping local answers at 512 tokens
+removed the delay that one runaway answer caused, but at 2 requests per second the laptop still
+fell behind. Queue spill alone never triggered on the
 live trace. With both queue spill and rate-limit fallback enabled, the share of on-time correct
 answers rose by 5.5 points in one comparison and fell by 1.0 point in the other.
 
