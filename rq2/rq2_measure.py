@@ -232,14 +232,17 @@ class PowerLog:
 
         return at(t1) - at(t0)
 
-    def wait_past(self, t):
+    def wait_past(self, t, timeout=None):
         """Block until there is a sample after t, so energy(.., t) can be computed."""
         if not self.sources:
             return
+        deadline = None if timeout is None else time.monotonic() + timeout
         while True:
             with self.lock:
                 if self.samples and self.samples[-1][0] >= t:
                     return
+            if deadline is not None and time.monotonic() >= deadline:
+                raise RuntimeError("timed out waiting for a power sample")
             time.sleep(self.interval / 4)
 
 
@@ -360,7 +363,7 @@ def call(args, task, prompt):
 
 # ---------------------------------------------------------------- main loop
 
-def measure_idle(power, seconds, settle):
+def measure_idle(power, seconds, settle, timeout=None):
     if not power.sources or seconds <= 0:
         return None
     if settle > 0:
@@ -370,7 +373,7 @@ def measure_idle(power, seconds, settle):
     t0 = time.time()
     time.sleep(seconds)
     t1 = time.time()
-    power.wait_past(t1)
+    power.wait_past(t1, timeout=timeout)
     joules = power.energy(t0 + power.interval, t1)  # skip the first partial sample
     return joules / (t1 - t0 - power.interval) if joules is not None else None
 
@@ -407,10 +410,28 @@ def main():
     p.add_argument("--max-idle", type=float, default=30, help="stop if idle power is above this many watts")
     p.add_argument("--settle", type=float, default=20, help="seconds to wait after warm-up before measuring idle")
     p.add_argument("--power-log", help="also save every power sample to this CSV (to see how power ramps up and down)")
-    p.add_argument("--gap", type=float, default=10.0,
-                   help="pause after each request; its energy above idle is counted. 10 s = isolated request (the GPU "
-                        "takes ~5-8 s to return to idle power); 0 = back-to-back requests on a busy device")
+    p.add_argument("--gap", type=float,
+                   help="per-request pause included in energy (default: 10 s, or 0 with --block-csv)")
+    p.add_argument("--block-csv", help="measure back-to-back requests and write one energy summary row per block")
+    p.add_argument("--blocks", type=int, default=1, help="number of blocks to measure with --block-csv")
+    p.add_argument("--passes-per-block", type=int, default=1, help="repeat the same prompt set this many times per block")
+    p.add_argument("--cooldown", type=float, default=10.0, help="seconds of recovery to measure after each block")
     args = p.parse_args()
+
+    if args.block_csv:
+        if args.gap not in (None, 0):
+            p.error("--block-csv requires --gap 0")
+        if args.blocks < 1 or args.passes_per_block < 1 or args.n < 1:
+            p.error("blocks, passes per block and questions per task must be positive")
+        if not (0 < args.interval < args.idle < float("inf")) or not (0 <= args.cooldown < float("inf")):
+            p.error("block mode requires a finite idle duration longer than the sampling interval and a finite nonnegative cooldown")
+        if not any(name.strip() not in ("", "none") for name in args.power.split(",")):
+            p.error("--block-csv requires a power source")
+        paths = [os.path.realpath(path) for path in (args.csv, args.block_csv, args.power_log) if path]
+        if len(set(paths)) != len(paths):
+            p.error("request, block and power CSVs must have different paths")
+    if args.gap is None:
+        args.gap = 0.0 if args.block_csv else 10.0
 
     items = run_eval.seeded(args.n, args.tasks.split(","))
     power = PowerLog(make_sources(args), args.interval)
@@ -431,43 +452,117 @@ def main():
             print(f"wrote {len(power.samples)} power samples to {args.power_log}")
 
 
+REQUEST_FIELDS = ["run", "tier", "profile", "network", "task", "score", "verdict", "ttft_s", "total_s",
+                  "prompt_tokens", "output_tokens", "load_s", "prefill_s", "decode_s", "energy_j", "extra_energy_j",
+                  "avg_power_w", "idle_power_w", "power_source", "rtt_ms", "gap_s", "t_start", "t_end",
+                  "gold", "reply", "question", "error"]
+BLOCK_FIELDS = ["block", "run", "tier", "profile", "network", "power_source", "idle_power_w", "attempted",
+                "completed", "failed", "t_start", "t_last_response", "t_after_cooldown", "busy_s",
+                "cooldown_s", "busy_extra_j", "with_cooldown_extra_j",
+                "busy_extra_j_per_completed", "with_cooldown_extra_j_per_completed"]
+
+
+def checked_idle(args, power, timeout=None):
+    idle_w = measure_idle(power, args.idle, args.settle, timeout=timeout)
+    if idle_w is not None and idle_w > args.max_idle:
+        raise SystemExit(f"idle power is {idle_w:.1f} W, above --max-idle {args.max_idle} W: something else is using the "
+                         "CPU/GPU. Close it (check Task Manager) and run again; the numbers would be wrong otherwise.")
+    return idle_w
+
+
+def measure_request(args, item, metadata):
+    task, question, prompt, gold = item
+    row = dict(metadata, task=task, gold=run_eval.show_gold(gold), question=question)
+    t0 = time.time()
+    row["t_start"] = round(t0, 3)
+    try:
+        reply, ttft, info = call(args, task, prompt)
+        t1 = time.time()
+        reply = re.sub(r"<think>.*?</think>", "", reply, flags=re.S).strip()
+        row["score"], row["verdict"] = run_eval.verdict(task, reply, gold)
+        row.update(info, reply=reply, ttft_s=ttft and round(ttft, 3), total_s=round(t1 - t0, 3))
+    except Exception as e:
+        t1 = time.time()
+        row.update(verdict="ERROR", error=str(e)[:300], total_s=round(t1 - t0, 3))
+    row["t_end"] = round(t1, 3)
+    return row, t0, t1
+
+
+def run_blocks(args, items, power, metadata):
+    if not items:
+        raise SystemExit("no questions selected for block measurement")
+    timeout = max(5.0, 4 * power.interval)
+    block_metadata = {key: metadata[key] for key in ("run", "tier", "profile", "network", "power_source")}
+    with open(args.csv, "w", newline="", encoding="utf-8") as out, \
+            open(args.block_csv, "w", newline="", encoding="utf-8") as summary:
+        requests = csv.DictWriter(out, fieldnames=REQUEST_FIELDS)
+        blocks = csv.DictWriter(summary, fieldnames=BLOCK_FIELDS)
+        requests.writeheader()
+        blocks.writeheader()
+        for block in range(1, args.blocks + 1):
+            idle_w = checked_idle(args, power, timeout=timeout)
+            if idle_w is None:
+                raise RuntimeError("could not measure the block idle baseline")
+            request_metadata = dict(metadata, idle_power_w=round(idle_w, 3), gap_s=0)
+            # Collect rows in memory so sensor waits and CSV writes stay outside the busy window.
+            measured = [
+                measure_request(args, item, request_metadata)
+                for _ in range(args.passes_per_block)
+                for item in items
+            ]
+            t0 = measured[0][1]
+            t1 = measured[-1][2]
+            t2 = t1 + args.cooldown
+            time.sleep(max(0, t2 - time.time()))
+            power.wait_past(t2, timeout=timeout)
+
+            busy_j = power.energy(t0, t1)
+            with_cooldown_j = power.energy(t0, t2)
+            if busy_j is None or with_cooldown_j is None:
+                raise RuntimeError("power samples did not cover the block measurement windows")
+            busy_extra = busy_j - idle_w * (t1 - t0)
+            cooldown_extra = with_cooldown_j - idle_w * (t2 - t0)
+            completed = sum(row["verdict"] != "ERROR" for row, _, _ in measured)
+            blocks.writerow(dict(
+                block_metadata, block=block, idle_power_w=round(idle_w, 3), attempted=len(measured),
+                completed=completed, failed=len(measured) - completed,
+                t_start=round(t0, 3), t_last_response=round(t1, 3), t_after_cooldown=round(t2, 3),
+                busy_s=round(t1 - t0, 3), cooldown_s=args.cooldown,
+                busy_extra_j=round(busy_extra, 6), with_cooldown_extra_j=round(cooldown_extra, 6),
+                busy_extra_j_per_completed=round(busy_extra / completed, 6) if completed else None,
+                with_cooldown_extra_j_per_completed=round(cooldown_extra / completed, 6) if completed else None,
+            ))
+            requests.writerows(row for row, _, _ in measured)
+            out.flush()
+            summary.flush()
+            print(f"block {block}/{args.blocks}: {completed}/{len(measured)} completed, "
+                  f"extra={busy_extra:.3f} J busy, {cooldown_extra:.3f} J with cooldown")
+    print(f"wrote block summaries to {args.block_csv} and request timings to {args.csv}")
+
+
 def run(args, items, power):
     target = args.ollama if args.tier == "local" else (args.cloud_url if args.cloud_via == "direct" else args.gateway)
 
     if args.tier == "local":  # load the model so the first request does not pay the load time
         print("warming up the local model ...")
         call(args, "yesno", "Passage: The sky is blue.\nQuestion: is the sky blue?")
-    idle_w = measure_idle(power, args.idle, args.settle)
-    if idle_w is not None and idle_w > args.max_idle:
-        raise SystemExit(f"idle power is {idle_w:.1f} W, above --max-idle {args.max_idle} W: something else is using the "
-                         "CPU/GPU. Close it (check Task Manager) and run again; the numbers would be wrong otherwise.")
+    metadata = dict(run=args.label or (args.model if args.tier == "local" else args.cloud_model),
+                    tier=args.tier, profile=args.profile, network=args.network,
+                    power_source="+".join(s.name for s in power.sources) or "none")
+    if args.block_csv:
+        run_blocks(args, items, power, dict(metadata, rtt_ms=rtt_ms(target)))
+        return
+
+    idle_w = checked_idle(args, power)
     rtt = rtt_ms(target)
     print(f"idle power {idle_w and round(idle_w, 2)} W, RTT to {target}: {rtt} ms")
 
-    fields = ["run", "tier", "profile", "network", "task", "score", "verdict", "ttft_s", "total_s",
-              "prompt_tokens", "output_tokens", "load_s", "prefill_s", "decode_s", "energy_j", "extra_energy_j",
-              "avg_power_w", "idle_power_w", "power_source", "rtt_ms", "gap_s", "t_start", "t_end", "gold", "reply", "question", "error"]
+    metadata.update(idle_power_w=idle_w and round(idle_w, 3), rtt_ms=rtt, gap_s=args.gap)
     with open(args.csv, "w", newline="", encoding="utf-8") as out:
-        w = csv.DictWriter(out, fieldnames=fields)
+        w = csv.DictWriter(out, fieldnames=REQUEST_FIELDS)
         w.writeheader()
-        for i, (task, question, prompt, gold) in enumerate(items, 1):
-            row = {"run": args.label or (args.model if args.tier == "local" else args.cloud_model),
-                   "tier": args.tier, "profile": args.profile, "network": args.network, "task": task,
-                   "idle_power_w": idle_w and round(idle_w, 3), "rtt_ms": rtt, "gap_s": args.gap,
-                   "power_source": "+".join(s.name for s in power.sources) or "none",
-                   "gold": run_eval.show_gold(gold), "question": question}
-            t0 = time.time()
-            row["t_start"] = round(t0, 3)
-            try:
-                reply, ttft, info = call(args, task, prompt)
-                t1 = time.time()
-                reply = re.sub(r"<think>.*?</think>", "", reply, flags=re.S).strip()
-                row["score"], row["verdict"] = run_eval.verdict(task, reply, gold)
-                row.update(info, reply=reply, ttft_s=ttft and round(ttft, 3), total_s=round(t1 - t0, 3))
-            except Exception as e:
-                t1 = time.time()
-                row.update(verdict="ERROR", error=str(e)[:300], total_s=round(t1 - t0, 3))
-            row["t_end"] = round(t1, 3)
+        for i, item in enumerate(items, 1):
+            row, t0, t1 = measure_request(args, item, metadata)
             time.sleep(args.gap)
             t2 = time.time()
             power.wait_past(t2)
@@ -482,7 +577,7 @@ def run(args, items, power):
                 row["extra_energy_j"] = round(window - idle_w * (t2 - t0), 3)
             w.writerow(row)
             out.flush()
-            print(f"{i:4}/{len(items)} {task:8} {row['verdict'][:10]:10} ttft={row.get('ttft_s')}s "
+            print(f"{i:4}/{len(items)} {row['task']:8} {row['verdict'][:10]:10} ttft={row.get('ttft_s')}s "
                   f"total={row['total_s']}s extra={row.get('extra_energy_j')} J")
     print(f"wrote {len(items)} rows to {args.csv}")
 

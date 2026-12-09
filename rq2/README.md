@@ -29,11 +29,33 @@ One Windows laptop: i9-14900HX, RTX 4060 Laptop GPU (8 GB), 32 GB RAM, Ollama, d
 
 A background thread samples power every 0.2 s: CPU package power from LibreHardwareMonitor (run as admin, Options > Remote Web Server on, port 8085) and GPU board power from `nvidia-smi -lms 200`. Before each run the script warms the model up, waits 20 s (60 s in Docker), and averages idle power over 30 s. Extra energy of a request = energy over the request minus idle power x its duration.
 
-- Busy mode (`--gap 0`, shown as `/busy`): requests back to back, the marginal cost on an active device. All headline numbers use it.
+- Legacy busy mode (`--gap 0`, shown as `/busy`): skips the configured pause but waits for a power sample after each request. The archived headline numbers use this mode.
 - Isolated mode (`--gap 10`, `/isolated`): a 10 s pause after each request is counted too, because the GPU takes 5 to 8 s to wind down. This is the cost of a single request on an idle device.
 - A run stops if idle power is above `--max-idle` (30 W; 40 W with Docker Desktop, whose VM adds a few watts).
 
 Kepler (named in the proposal) needs Linux RAPL/eBPF and does not run on Windows or WSL2. `rq2_measure.py` also supports `rapl` (Linux), `powermetrics` (Mac), `battery` (Windows, unplugged) and `tegrastats` (Jetson).
+
+### Measure back-to-back requests as a block
+
+From the repository root, this runs three blocks of 100 Llama yes/no requests.
+Each block repeats the same 20 prompts five times. Choose the power source and
+profile for the test hardware.
+
+~~~sh
+python3 rq2/rq2_measure.py --tier local --model llama3.2:3b --label llama \
+  --profile rtx3060 --power nvidia --tasks yesno -n 20 \
+  --blocks 3 --passes-per-block 5 --cooldown 10 \
+  --csv llama_yesno_requests.csv --block-csv llama_yesno_blocks.csv
+~~~
+
+The sampler runs in the background. The client measures idle power before
+each block and sends each request without waiting for a new power sample.
+The block CSV reports above-idle energy through the last response and through
+the configured cooldown, along with attempts, completions, and failures.
+Per-completion values include the energy spent on failed attempts and are blank
+if all attempts failed. With `nvidia` alone, the energy covers the GPU board.
+The request CSV retains timing and scoring, with the per-request energy fields
+blank. Keep these request CSVs separate from the archived inputs to `rq2.py`.
 
 ## Results (busy mode)
 
